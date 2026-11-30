@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIRAIエステート | 物件商談ビューア（架空データ検証デモ版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      padding-bottom: 56px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .notice-bar {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-size: 12px;
+      padding: 8px 16px;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    .notice-bar span {
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .badge-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-indicator {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      display: inline-block;
+    }
+
+    .btn {
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      font-family: inherit;
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-outline {
+      border-color: var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+
+    .btn-emerald:hover {
+      background: #065f46;
+    }
+
+    main {
+      padding: 20px 16px 0;
+    }
+
+    .architecture-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .arch-step {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-right: 8px;
+    }
+
+    .arch-step-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .arch-step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .arch-step-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .search-bar-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s ease;
+      font-family: inherit;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chip.active-emerald {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: var(--emerald);
+    }
+
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .count-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 3px;
+    }
+
+    .loan-quick-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    .loan-quick-bar label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .loan-quick-bar select {
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 3px 7px;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-head {
+      padding: 14px 16px 11px;
+      border-bottom: 1px solid var(--surface-subtle);
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+
+    .tag-id {
+      background: #0f172a;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .tag-area {
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .tag-type {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .tag-reno-pass {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .tag-reno-excluded {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .card-body {
+      padding: 13px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .price-main {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .price-main small {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-left: 2px;
+    }
+
+    .loan-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 12px;
+      font-size: 12.5px;
+    }
+
+    .spec-cell {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-cell.wide {
+      grid-column: span 2;
+    }
+
+    .spec-k {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .spec-v {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .audit-snippet {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .audit-snippet strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: #fcfcfd;
+      border-radius: 0 0 10px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verify-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 740px;
+      max-height: 90vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-head {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 5;
+    }
+
+    .close-btn {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .modal-content {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .price-highlight-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      border-radius: 9px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .detail-table th,
+    .detail-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .detail-table th {
+      width: 30%;
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .guardrail-box {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 13px 15px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guardrail-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .guardrail-row {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px;
+    }
+
+    .memo-area {
+      width: 100%;
+      min-height: 68px;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      margin-top: 6px;
+      resize: vertical;
+    }
+
+    .modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stat-bar-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 70px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .stat-track {
+      height: 10px;
+      background: var(--surface-subtle);
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .stat-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 9999px;
+    }
+
+    .stat-fill.emerald {
+      background: var(--emerald);
+    }
+
+    .stat-fill.amber {
+      background: var(--amber);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      z-index: 200;
+      display: none;
+    }
+
+    @media (max-width: 640px) {
+      .guardrail-row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+      .stat-bar-row {
+        grid-template-columns: 115px 1fr 56px;
+      }
+      .property-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      .notice-bar,
+      header,
+      .architecture-banner,
+      .filter-panel,
+      .summary-bar,
+      .card-foot,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .property-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice-bar">
+    <span>検証用テストページ（架空データ12件）</span>：取引先企業の情報保護のため、社名・所在地・価格・判定ログはすべて架空のサンプルデータに差し替えています。
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-mark">M</div>
+        <div>
+          <span class="brand-title">MIRAIエステート 物件商談ビューア</span>
+          <span class="brand-subtitle">単一HTML構成 / 3エリア別集計 / バッチ監査・リノベ判定反映デモ</span>
+        </div>
+        <span class="badge-pill">サンプル12件稼働中</span>
+      </div>
+      <div class="header-actions">
+        <div class="sync-indicator">
+          <span class="dot-green"></span>
+          <span>Python台帳突合・リンク200確認済</span>
+        </div>
+        <button type="button" class="btn btn-outline" id="btnOpenStats">統計・判定内訳</button>
+        <button type="button" class="btn btn-outline" id="btnPrintList">A4一覧印刷</button>
+        <button type="button" class="btn btn-emerald" id="btnExportCsv">絞り込みCSV出力</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="architecture-banner" aria-label="データ更新パイプライン概要">
+      <div class="arch-step">
+        <span class="arch-step-tag">Step 1 / Python ルールベース処理</span>
+        <span class="arch-step-title">数値突合・成約消込（LLM不使用）</span>
+        <span class="arch-step-desc">物件番号・正規化住所・面積（±0.5㎡許容）とリンク応答はPythonで機械照合し、数値の誤判定をゼロに固定。</span>
+      </div>
+      <div class="arch-step">
+        <span class="arch-step-tag">Step 2 / LLM バッチ文脈・画像判定</span>
+        <span class="arch-step-title">自由記述と室内写真からの候補抽出</span>
+        <span class="arch-step-desc">備考欄の修繕記述と室内設備写真から「水回り3点（キッチン・浴室・トイレ）一式交換か」のみを更新バッチ時に判定。</span>
+      </div>
+      <div class="arch-step">
+        <span class="arch-step-tag">Step 3 / Python クロス検算・台帳確認</span>
+        <span class="arch-step-title">部分修繕の除外と人間最終確認</span>
+        <span class="arch-step-desc">トイレ単体交換や塗装のみの物件を除外し、築年数・再販改定履歴との整合チェックと監査台帳確認を経て公開反映。</span>
+      </div>
+    </section>
+
+    <section class="filter-panel">
+      <div class="search-bar-row">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="keywordInput" class="search-input" placeholder="物件番号（M-101等）、エリア、駅名、間取り、修繕内容で検索...">
+        </div>
+        <button type="button" class="btn btn-outline" id="btnResetFilters">条件リセット</button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="filter-group">
+          <div class="filter-label">エリア区分（3市分離モデル）</div>
+          <div class="chip-row" id="areaChips">
+            <button type="button" class="chip active" data-val="ALL">全エリア (12)</button>
+            <button type="button" class="chip" data-val="東部エリア">東部エリア (5)</button>
+            <button type="button" class="chip" data-val="中央エリア">中央エリア (4)</button>
+            <button type="button" class="chip" data-val="北部エリア">北部エリア (3)</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">物件種別</div>
+          <div class="chip-row" id="typeChips">
+            <button type="button" class="chip active" data-val="ALL">全種別</button>
+            <button type="button" class="chip" data-val="中古一戸建">中古一戸建</button>
+            <button type="button" class="chip" data-val="新築一戸建">新築一戸建</button>
+            <button type="button" class="chip" data-val="中古マンション">中古マンション</button>
+            <button type="button" class="chip" data-val="売地">売地</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">リノベ・築年数区分（LLMバッチ判定＋Python検算フィルタ）</div>
+          <div class="chip-row" id="renoChips">
+            <button type="button" class="chip active-emerald" data-val="ALL">すべて表示</button>
+            <button type="button" class="chip" data-val="RENO_PASS">水回り3点一式リノベ済 (4)</button>
+            <button type="button" class="chip" data-val="RENO_BASE">築20年超・リノベ素材［部分修繕含む］ (4)</button>
+            <button type="button" class="chip" data-val="NEW_MID">新築・築浅 (4)</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-label">価格上限</div>
+          <div class="chip-row" id="priceChips">
+            <button type="button" class="chip active" data-val="ALL">上限なし</button>
+            <button type="button" class="chip" data-val="1500">1,500万円以下</button>
+            <button type="button" class="chip" data-val="2500">2,500万円以下</button>
+            <button type="button" class="chip" data-val="3000">3,000万円以下</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="summary-bar">
+      <div>
+        該当物件 <span class="count-num" id="resultCount">12</span> 件（カード選択で判定根拠トレースとローン試算を表示）
+      </div>
+      <div class="loan-quick-bar">
+        <label for="rateSelect">試算金利：</label>
+        <select id="rateSelect">
+          <option value="0.006">変動 0.6%</option>
+          <option value="0.008" selected>変動 0.8%（標準）</option>
+          <option value="0.012">固定 1.2%</option>
+        </select>
+        <label for="yearsSelect">期間：</label>
+        <select id="yearsSelect">
+          <option value="35" selected>35年</option>
+          <option value="30">30年</option>
+          <option value="25">25年</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="property-grid" id="propertyGrid"></div>
+  </main>
+
+  <!-- 物件詳細モーダル -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="badge-list" id="modalBadges"></div>
+          <h2 class="card-title" style="font-size: 18px;" id="modalTitle">物件詳細</h2>
+        </div>
+        <button type="button" class="close-btn" id="btnCloseDetail" aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-content">
+        <div class="price-highlight-box">
+          <div>
+            <div style="font-size: 11.5px; font-weight: 700; color: var(--primary);">販売価格（税込・サンプル）</div>
+            <div class="price-main" style="font-size: 28px;" id="modalPrice"></div>
+          </div>
+          <div style="background: #ffffff; border: 1px solid var(--primary-border); border-radius: 7px; padding: 9px 14px;">
+            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;" id="modalLoanCondition">月々返済目安（頭金0円試算）</div>
+            <div style="font-size: 16px; font-weight: 700; color: var(--emerald); margin-top: 2px;" id="modalLoanMonthly"></div>
+          </div>
+        </div>
+
+        <table class="detail-table">
+          <tbody>
+            <tr><th>管理番号</th><td id="modalNo" style="font-family: monospace; font-weight: 700;"></td></tr>
+            <tr><th>エリア / 所在地（架空）</th><td id="modalAddress"></td></tr>
+            <tr><th>交通アクセス</th><td id="modalStation"></td></tr>
+            <tr><th>間取り / 面積 / 駐車</th><td id="modalSpec"></td></tr>
+            <tr><th>築年数 / 価格改定履歴</th><td id="modalAgeHistory"></td></tr>
+            <tr><th>元データ備考欄（抜粋）</th><td id="modalRawNote"></td></tr>
+          </tbody>
+        </table>
+
+        <div class="guardrail-box">
+          <div class="guardrail-title">更新バッチ時の自動監査・判定トレース（誤出力防止ログ）</div>
+          <div class="guardrail-row">
+            <strong>1. Python数値突合：</strong>
+            <span id="modalPythonAudit"></span>
+          </div>
+          <div class="guardrail-row">
+            <strong>2. LLM文脈・写真判定：</strong>
+            <span id="modalLlmJudge"></span>
+          </div>
+          <div class="guardrail-row">
+            <strong>3. Pythonクロス検算：</strong>
+            <span id="modalCrossCheck"></span>
+          </div>
+        </div>
+
+        <div class="no-print">
+          <label for="modalMemoInput" style="font-size: 12px; font-weight: 700; color: var(--text-secondary);">商談ヒアリングメモ（ブラウザ内のみ一時保存・外部送信なし）</label>
+          <textarea id="modalMemoInput" class="memo-area" placeholder="例：駐車場2台並列をご希望、水回り交換年数の確認書を次回ご提示..."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot no-print">
+        <button type="button" class="btn btn-outline" id="btnCopySummary">物件要旨をコピー</button>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline" id="btnPrintDetail">このカルテをA4印刷</button>
+          <button type="button" class="btn btn-primary" id="btnMockPortal">サンプル詳細遷移を確認</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 統計・判定内訳モーダル -->
+  <div class="modal-backdrop" id="statsModal" role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="badge-pill">DB構成比・バッチ判定サマリー</span>
+          <h2 class="card-title" style="font-size: 18px; margin-top: 6px;" id="statsModalTitle">3エリア別構成比 ＆ リノベ選別精度内訳</h2>
+        </div>
+        <button type="button" class="close-btn" id="btnCloseStats" aria-label="閉じる">×</button>
+      </div>
+      <div class="modal-content">
+        <div class="stat-section" id="statsBody"></div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size: 12px; color: var(--text-muted);">※実運用環境では約500件の公開データを約2週に1回のバッチ更新で同期しています。</span>
+        <button type="button" class="btn btn-primary" id="btnCloseStatsBottom">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    const PROPERTIES = [
+      {
+        no: "M-101",
+        title: "中央エリア 水回り一式新品交換済・南向き再生戸建",
+        area: "中央エリア",
+        address: "架空県中央市緑ヶ丘2丁目（サンプル番地）",
+        type: "中古一戸建",
+        price: 1899,
+        priceDiffText: "前回比 -50万円改定反映済",
+        layout: "4LDK",
+        buildingM2: 105.99,
+        landM2: 168.40,
+        parking: "並列2台可",
+        ageYears: 27,
+        ageLabel: "築27年（1999年築）",
+        renoCategory: "RENO_PASS",
+        renoBadgeText: "水回り3点リノベ済（検算通過）",
+        station: "JR中央本線 中央駅 徒歩16分",
+        rawNote: "2025年8月内装リフォーム完了：システムキッチン・ユニットバス・洗面化粧台・温水洗浄便座すべて新品交換、全室クロス張替、駐車場拡張済。",
+        pythonAudit: "台帳No一致 / 建物105.99㎡・土地168.40㎡（誤差0.00㎡） / 公開リンクHTTP 200確認",
+        llmJudge: "備考テキストからキッチン・浴室・トイレ3点一式の2025年新品交換を検出、室内写真でも未使用ユニットバス・システムキッチンを確認（候補：PASS）。",
+        crossCheck: "築27年・再販事業者のリノベ完了価格改定履歴と整合するため『水回り3点リノベ済』として承認反映。"
+      },
+      {
+        no: "M-102",
+        title: "東部エリア 角地・オール電化フルリノベーション住宅",
+        area: "東部エリア",
+        address: "架空県東部市香貫台1丁目（サンプル番地）",
+        type: "中古一戸建",
+        price: 2199,
+        priceDiffText: "リノベ完了再販改定反映済",
+        layout: "4LDK",
+        buildingM2: 112.14,
+        landM2: 182.10,
+        parking: "3台可",
+        ageYears: 24,
+        ageLabel: "築24年（2002年築）",
+        renoCategory: "RENO_PASS",
+        renoBadgeText: "水回り3点リノベ済（検算通過）",
+        station: "JR東海道線 東部駅 バス11分 停歩3分",
+        rawNote: "2024年11月大規模改修済：キッチン（食洗機付）・1616サイズ浴室・トイレ1F/2F一式交換、フロアタイル上貼り、防蟻工事5年保証付。",
+        pythonAudit: "台帳No一致 / 建物112.14㎡・土地182.10㎡（誤差0.00㎡） / 公開リンクHTTP 200確認",
+        llmJudge: "施工後2年以内の水回り設備3点一式交換と判定、室内設備写真3枚（キッチン・浴室・洗面）の新規交換状態と一致（候補：PASS）。",
+        crossCheck: "施工時期（5年以内基準）および設備3点条件を満たすため『水回り3点リノベ済』として承認反映。"
+      },
+      {
+        no: "M-103",
+        title: "東部エリア 駅徒歩9分・内装一新ファミリーマンション",
+        area: "東部エリア",
+        address: "架空県東部市大手町3丁目（サンプル番地）",
+        type: "中古マンション",
+        price: 1849,
+        priceDiffText: "前回比 -50万円改定反映済",
+        layout: "3LDK",
+        buildingM2: 74.52,
+        landM2: 0,
+        parking: "敷地内1台空有",
+        ageYears: 29,
+        ageLabel: "築29年（1997年築）",
+        renoCategory: "RENO_PASS",
+        renoBadgeText: "水回り3点リノベ済（検算通過）",
+        station: "JR東海道線 東部駅 徒歩9分",
+        rawNote: "2025年5月室内フル改装：対面システムキッチン・追焚付ユニットバス・トイレ・給湯器一式新規交換、建具交換済。",
+        pythonAudit: "正規化マンション名＋号室キー完全一致 / 専有74.52㎡一致 / 公開リンクHTTP 200確認",
+        llmJudge: "給湯器を含む水回り3点一式の2025年新規交換を確認（候補：PASS）。",
+        crossCheck: "専有面積・改装完了年月とも元CSVと完全一致のため『水回り3点リノベ済』として承認反映。"
+      },
+      {
+        no: "M-104",
+        title: "北部エリア 平屋建て・水回り一式交換済コンパクト邸宅",
+        area: "北部エリア",
+        address: "架空県北部市高原町4丁目（サンプル番地）",
+        type: "中古一戸建",
+        price: 1649,
+        priceDiffText: "価格変動なし（公開継続）",
+        layout: "3LDK",
+        buildingM2: 87.97,
+        landM2: 215.30,
+        parking: "並列3台可",
+        ageYears: 22,
+        ageLabel: "築22年（2004年築）",
+        renoCategory: "RENO_PASS",
+        renoBadgeText: "水回り3点リノベ済（検算通過）",
+        station: "JR身延線 北部駅 徒歩18分",
+        rawNote: "2023年10月に前所有者様が約650万円かけてキッチン・浴室・トイレ・洗面を一式入れ替え済。室内大変綺麗にお使いです。",
+        pythonAudit: "台帳No一致 / 建物87.97㎡・土地215.30㎡（誤差0.00㎡） / 公開リンクHTTP 200確認",
+        llmJudge: "業者再販ではない一般売主物件だが、施工3年以内の水回り一式交換（約650万円規模）の文脈と現行型設備写真を検出（候補：PASS）。",
+        crossCheck: "監査台帳の目視確認でも2023年施工の設備一式交換を確認し、『水回り3点リノベ済』として承認反映。"
+      },
+      {
+        no: "M-105",
+        title: "中央エリア 閑静な住宅街・広い庭付き中古一戸建",
+        area: "中央エリア",
+        address: "架空県中央市今泉本町1丁目（サンプル番地）",
+        type: "中古一戸建",
+        price: 1280,
+        priceDiffText: "前回比 -200万円改定反映済",
+        layout: "4DK",
+        buildingM2: 98.54,
+        landM2: 196.20,
+        parking: "2台可",
+        ageYears: 34,
+        ageLabel: "築34年（1992年築）",
+        renoCategory: "RENO_BASE",
+        renoBadgeText: "部分修繕のみ（リノベ素材分類）",
+        station: "JR中央本線 中央駅 徒歩21分",
+        rawNote: "リフォーム履歴あり（2015年外壁塗装、2018年1階トイレ便器交換・畳表替え）。お好きなリノベーションベースとしてもおすすめです。",
+        pythonAudit: "台帳No一致 / 建物98.54㎡・土地196.20㎡一致 / 旧価格1,480万→新価格1,280万円反映済",
+        llmJudge: "元データ上は『リフォーム履歴あり』だが、内容が2015年塗装と2018年トイレ単体交換のみであり、浴室・キッチンは旧式のまま（判定：水回り一式に非該当）。",
+        crossCheck: "誤って『リノベ済』に混入するのを防ぐため自動除外し、『築20年超・リノベ素材』枠へ振り分け。"
+      },
+      {
+        no: "M-106",
+        title: "東部エリア 海近くのゆとりある敷地・DIYリノベ向き戸建",
+        area: "東部エリア",
+        address: "架空県東部市西浦町（サンプル番地）",
+        type: "中古一戸建",
+        price: 980,
+        priceDiffText: "前回比 -100万円改定反映済",
+        layout: "5DK",
+        buildingM2: 120.48,
+        landM2: 245.00,
+        parking: "2台可",
+        ageYears: 39,
+        ageLabel: "築39年（1987年築）",
+        renoCategory: "RENO_BASE",
+        renoBadgeText: "未改装（リノベ素材分類）",
+        station: "JR東海道線 東部駅 バス22分 停歩4分",
+        rawNote: "2014年に給湯器交換・一部クロス補修あり。現況渡しのため、買主様にて水回りリフォームをご検討ください。",
+        pythonAudit: "台帳No一致 / 建物120.48㎡・土地245.00㎡一致 / 公開リンクHTTP 200確認",
+        llmJudge: "給湯器・一部クロス補修のみで現況渡しのため水回り一式交換に非該当（判定：除外）。",
+        crossCheck: "『築20年超・リノベ素材』枠へ自動分類（自社リフォーム提案対象として保持）。"
+      },
+      {
+        no: "M-107",
+        title: "北部エリア 眺望良好・ウッドデッキ付き中古戸建",
+        area: "北部エリア",
+        address: "架空県北部市万野台2丁目（サンプル番地）",
+        type: "中古一戸建",
+        price: 1450,
+        priceDiffText: "価格変動なし（公開継続）",
+        layout: "4LDK",
+        buildingM2: 108.30,
+        landM2: 204.15,
+        parking: "2台可",
+        ageYears: 26,
+        ageLabel: "築26年（2000年築）",
+        renoCategory: "RENO_BASE",
+        renoBadgeText: "部分修繕のみ（リノベ素材分類）",
+        station: "JR身延線 北部駅 バス14分 停歩5分",
+        rawNote: "2013年にシステムキッチンコンロ部のみ交換、屋根塗装実施。浴室・洗面は新築時設備。",
+        pythonAudit: "台帳No一致 / 建物108.30㎡・土地204.15㎡（許容差0.10㎡内一致） / 公開リンクHTTP 200確認",
+        llmJudge: "10年以上前のコンロ部分交換と屋根塗装のみのため、水回り一式交換から除外（判定：除外）。",
+        crossCheck: "施工経過年数（13年経過）でも基準外のため『築20年超・リノベ素材』に確定。"
+      },
+      {
+        no: "M-108",
+        title: "東部エリア 南向き6階・リノベーション素材マンション",
+        area: "東部エリア",
+        address: "架空県東部市高島町2丁目（サンプル番地）",
+        type: "中古マンション",
+        price: 890,
+        priceDiffText: "新規追加（重複チェック通過）",
+        layout: "3DK",
+        buildingM2: 63.80,
+        landM2: 0,
+        parking: "近隣月極確保可",
+        ageYears: 36,
+        ageLabel: "築36年（1990年築）",
+        renoCategory: "RENO_BASE",
+        renoBadgeText: "未改装（リノベ素材分類）",
+        station: "JR東海道線 東部駅 徒歩11分",
+        rawNote: "室内現況空室。フルリノベーション用の素材物件として自由な間取り変更（管理規約準拠）が可能です。",
+        pythonAudit: "新規取込 / 他社仲介重複なし / 専有63.80㎡一致 / 公開リンクHTTP 200確認",
+        llmJudge: "未改装・リノベ素材明記のため『リノベ済』対象外（判定：除外）。",
+        crossCheck: "『築20年超・リノベ素材』として承認反映。"
+      },
+      {
+        no: "M-109",
+        title: "中央エリア 長期優良住宅・新築分譲住宅 1号棟（耐震等級3）",
+        area: "中央エリア",
+        address: "架空県中央市松岡南3丁目（サンプル番地）",
+        type: "新築一戸建",
+        price: 2580,
+        priceDiffText: "複数棟（1〜2号棟）自動分割・-210万円改定",
+        layout: "4LDK",
+        buildingM2: 102.67,
+        landM2: 145.22,
+        parking: "並列2台可",
+        ageYears: 0,
+        ageLabel: "新築（完成済）",
+        renoCategory: "NEW_MID",
+        renoBadgeText: "新築（LLM判定スキップ対象）",
+        station: "JR中央本線 中央西駅 徒歩14分",
+        rawNote: "全2棟現場の1号棟。設計住宅性能評価書取得済、省エネ基準適合、南面ワイドバルコニー。",
+        pythonAudit: "PDF内の『1〜2号棟まとめ表記』を1棟単位へ自動分割し、1号棟の値下げ（2,790万→2,580万）を正確に反映。",
+        llmJudge: "物件種目が『新築一戸建』のためLLMリノベ判定を自動スキップ（API呼び出し0回）。",
+        crossCheck: "複数棟現場の個別詳細ページURL（roomID単位）を走査検証し、HTTP 200を確認。"
+      },
+      {
+        no: "M-110",
+        title: "中央エリア 長期優良住宅・新築分譲住宅 2号棟（角地・駐車3台）",
+        area: "中央エリア",
+        address: "架空県中央市松岡南3丁目（サンプル番地）",
+        type: "新築一戸建",
+        price: 2680,
+        priceDiffText: "複数棟（1〜2号棟）自動分割・-210万円改定",
+        layout: "4LDK+WIC",
+        buildingM2: 104.33,
+        landM2: 152.80,
+        parking: "並列3台可",
+        ageYears: 0,
+        ageLabel: "新築（完成済）",
+        renoCategory: "NEW_MID",
+        renoBadgeText: "新築（LLM判定スキップ対象）",
+        station: "JR中央本線 中央西駅 徒歩14分",
+        rawNote: "全2棟現場の2号棟。北東角地で開放感あり、パントリー・ウォークインクローゼット完備。",
+        pythonAudit: "1号棟と混同せず2号棟の面積（104.33㎡）・価格（2,680万）を独立レコードとして突合完了。",
+        llmJudge: "物件種目が『新築一戸建』のためLLMリノベ判定を自動スキップ（API呼び出し0回）。",
+        crossCheck: "他社仲介による同一棟の重複データを事前ブロック済。"
+      },
+      {
+        no: "M-111",
+        title: "東部エリア 築6年・太陽光発電搭載の築浅美邸",
+        area: "東部エリア",
+        address: "架空県東部市若葉町1丁目（サンプル番地）",
+        type: "中古一戸建",
+        price: 2890,
+        priceDiffText: "価格変動なし（公開継続）",
+        layout: "4LDK",
+        buildingM2: 109.30,
+        landM2: 160.05,
+        parking: "並列2台可",
+        ageYears: 6,
+        ageLabel: "築6年（2020年築）",
+        renoCategory: "NEW_MID",
+        renoBadgeText: "築浅（築10年以内）",
+        station: "JR東海道線 東部駅 徒歩19分",
+        rawNote: "太陽光パネル5.2kW搭載、LDK床暖房付。築6年のため水回り・内装ともに状態良好です。",
+        pythonAudit: "台帳No一致 / 建物109.30㎡・土地160.05㎡一致 / 公開リンクHTTP 200確認",
+        llmJudge: "築10年以内の築浅区分のためリノベ判定対象外として自動スキップ。",
+        crossCheck: "『新築・築浅』区分としてそのまま公開維持。"
+      },
+      {
+        no: "M-112",
+        title: "北部エリア 建築条件なし整形売地（約62坪・前面道路6m）",
+        area: "北部エリア",
+        address: "架空県北部市中央町2丁目（サンプル番地）",
+        type: "売地",
+        price: 1180,
+        priceDiffText: "新規追加（更地確認済）",
+        layout: "更地（建築条件なし）",
+        buildingM2: 0,
+        landM2: 205.12,
+        parking: "設計自由",
+        ageYears: 0,
+        ageLabel: "売地（更地）",
+        renoCategory: "NEW_MID",
+        renoBadgeText: "土地（建物判定対象外）",
+        station: "JR身延線 北部駅 徒歩13分",
+        rawNote: "上下水道引込済、お好きなハウスメーカー・工務店で建築可能です（※将来建売へ変化した際は別レコード分離ルール適用）。",
+        pythonAudit: "土地205.12㎡一致 / 売地⇔新築戸建の非互換分離ルール監視対象として登録。",
+        llmJudge: "物件種目が『売地』のため建物リノベ判定を自動スキップ。",
+        crossCheck: "所在地・地番の近隣別区画との取り違えがないことをPython逆スキャンで確認済。"
+      }
+    ];
+
+    const state = {
+      area: "ALL",
+      type: "ALL",
+      reno: "ALL",
+      price: "ALL",
+      keyword: "",
+      rate: 0.008,
+      years: 35,
+      activeNo: null
+    };
+
+    function safeGetMemo(no) {
+      try {
+        return window.localStorage.getItem("mirai_demo_memo_" + no) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function safeSetMemo(no, val) {
+      try {
+        window.localStorage.setItem("mirai_demo_memo_" + no, val);
+      } catch (e) {
+        // Storage blocked in restricted environments; ignore safely
+      }
+    }
+
+    function calcMonthlyPayment(priceMan, annualRate, years) {
+      const principal = Number(priceMan) * 10000;
+      const months = Number(years) * 12;
+      if (!principal || !months) return 0;
+      const monthlyRate = Number(annualRate) / 12;
+      if (monthlyRate <= 0) return Math.round(principal / months);
+      const factor = Math.pow(1 + monthlyRate, months);
+      return Math.round((principal * monthlyRate * factor) / (factor - 1));
+    }
+
+    function showToast(message) {
+      const box = document.getElementById("toastBox");
+      box.textContent = message;
+      box.style.display = "block";
+      if (window.__toastTimer) clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.style.display = "none";
+      }, 2600);
+    }
+
+    function getFilteredList() {
+      const q = state.keyword.trim().toLowerCase();
+      return PROPERTIES.filter((p) => {
+        if (state.area !== "ALL" && p.area !== state.area) return false;
+        if (state.type !== "ALL" && p.type !== state.type) return false;
+        if (state.reno !== "ALL" && p.renoCategory !== state.reno) return false;
+        if (state.price !== "ALL" && p.price > parseInt(state.price, 10)) return false;
+        if (q) {
+          const hay = [
+            p.no,
+            p.title,
+            p.area,
+            p.address,
+            p.type,
+            p.layout,
+            p.station,
+            p.rawNote,
+            p.renoBadgeText
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getRenoTagClass(cat) {
+      if (cat === "RENO_PASS") return "tag-reno-pass";
+      if (cat === "RENO_BASE") return "tag-reno-excluded";
+      return "tag-area";
+    }
+
+    function formatAreaSpec(p) {
+      if (p.type === "売地") {
+        const tsubo = (p.landM2 * 0.3025).toFixed(1);
+        return "土地 " + p.landM2.toFixed(2) + "㎡（約" + tsubo + "坪）";
+      }
+      if (p.type === "中古マンション") {
+        const tsubo = (p.buildingM2 * 0.3025).toFixed(1);
+        return p.layout + " / 専有 " + p.buildingM2.toFixed(2) + "㎡（約" + tsubo + "坪）";
+      }
+      return p.layout + " / 建物 " + p.buildingM2.toFixed(2) + "㎡・土地 " + p.landM2.toFixed(1) + "㎡";
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("propertyGrid");
+      const list = getFilteredList();
+      document.getElementById("resultCount").textContent = String(list.length);
+      grid.innerHTML = "";
+
+      if (list.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "条件に一致するサンプル物件がありません。「条件リセット」から再検索できます。";
+        grid.appendChild(empty);
+        return;
+      }
+
+      list.forEach((p) => {
+        const monthly = calcMonthlyPayment(p.price, state.rate, state.years).toLocaleString();
+        const card = document.createElement("article");
+        card.className = "card";
+        card.setAttribute("tabindex", "0");
+
+        const renoClass = getRenoTagClass(p.renoCategory);
+        card.innerHTML = `
+          <div class="card-head">
+            <div class="badge-list">
+              <span class="tag tag-id">${p.no}</span>
+              <span class="tag tag-area">${p.area}</span>
+              <span class="tag tag-type">${p.type}</span>
+              <span class="tag ${renoClass}">${p.renoBadgeText}</span>
+            </div>
+            <h3 class="card-title">${p.title}</h3>
+          </div>
+          <div class="card-body">
+            <div class="price-line">
+              <div class="price-main">${p.price.toLocaleString()}<small>万円</small></div>
+              <div class="loan-badge">月々 約${monthly}円</div>
+            </div>
+            <div class="spec-grid">
+              <div class="spec-cell wide">
+                <span class="spec-k">間取り・面積</span>
+                <span class="spec-v">${formatAreaSpec(p)}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">築年数</span>
+                <span class="spec-v">${p.ageLabel}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">駐車スペース</span>
+                <span class="spec-v">${p.parking}</span>
+              </div>
+              <div class="spec-cell wide">
+                <span class="spec-k">交通・突合ステータス</span>
+                <span class="spec-v">${p.station}（${p.priceDiffText}）</span>
+              </div>
+            </div>
+            <div class="audit-snippet">
+              <strong>バッチ判定：</strong>${p.llmJudge}
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="verify-label">Python逆スキャン・URL検品済</span>
+            <span class="btn btn-outline" style="padding: 5px 10px; font-size: 12px;">判定トレース・詳細を開く</span>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openDetailModal(p.no));
+        card.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openDetailModal(p.no);
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function openDetailModal(no) {
+      const p = PROPERTIES.find((item) => item.no === no);
+      if (!p) return;
+      state.activeNo = p.no;
+
+      const ratePct = (state.rate * 100).toFixed(1);
+      const monthly = calcMonthlyPayment(p.price, state.rate, state.years).toLocaleString();
+      const renoClass = getRenoTagClass(p.renoCategory);
+
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="tag tag-id">${p.no}</span>
+        <span class="tag tag-area">${p.area}</span>
+        <span class="tag tag-type">${p.type}</span>
+        <span class="tag ${renoClass}">${p.renoBadgeText}</span>
+      `;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalPrice").innerHTML = `${p.price.toLocaleString()}<small>万円</small>`;
+      document.getElementById("modalLoanCondition").textContent = `月々返済目安（金利${ratePct}%・${state.years}年・頭金0円試算）`;
+      document.getElementById("modalLoanMonthly").textContent = `月々 約 ${monthly} 円`;
+      document.getElementById("modalNo").textContent = p.no;
+      document.getElementById("modalAddress").textContent = `${p.area} / ${p.address}`;
+      document.getElementById("modalStation").textContent = p.station;
+      document.getElementById("modalSpec").textContent = `${formatAreaSpec(p)} / 駐車場：${p.parking}`;
+      document.getElementById("modalAgeHistory").textContent = `${p.ageLabel} ／ ${p.priceDiffText}`;
+      document.getElementById("modalRawNote").textContent = p.rawNote;
+      document.getElementById("modalPythonAudit").textContent = p.pythonAudit;
+      document.getElementById("modalLlmJudge").textContent = p.llmJudge;
+      document.getElementById("modalCrossCheck").textContent = p.crossCheck;
+
+      const memoInput = document.getElementById("modalMemoInput");
+      memoInput.value = safeGetMemo(p.no);
+      memoInput.oninput = () => safeSetMemo(p.no, memoInput.value);
+
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.remove("open");
+      state.activeNo = null;
+    }
+
+    function openStatsModal() {
+      const total = PROPERTIES.length;
+      const areas = ["東部エリア", "中央エリア", "北部エリア"].map((name) => {
+        const c = PROPERTIES.filter((p) => p.area === name).length;
+        return { label: name, count: c, pct: Math.round((c / total) * 100), cls: "" };
+      });
+      const renos = [
+        { key: "RENO_PASS", label: "水回り3点リノベ済（承認）", cls: "emerald" },
+        { key: "RENO_BASE", label: "部分修繕・未改装（誤判定除外）", cls: "amber" },
+        { key: "NEW_MID", label: "新築・築浅・土地（LLMスキップ）", cls: "" }
+      ].map((r) => {
+        const c = PROPERTIES.filter((p) => p.renoCategory === r.key).length;
+        return { label: r.label, count: c, pct: Math.round((c / total) * 100), cls: r.cls };
+      });
+
+      const renderRows = (rows) => rows.map((r) => `
+        <div class="stat-bar-row">
+          <span style="font-weight: 600; color: var(--text);">${r.label}</span>
+          <div class="stat-track"><div class="stat-fill ${r.cls}" style="width: ${r.pct}%;"></div></div>
+          <span style="text-align: right; font-weight: 700; color: var(--text-secondary);">${r.count}件 (${r.pct}%)</span>
+        </div>
+      `).join("");
+
+      document.getElementById("statsBody").innerHTML = `
+        <div>
+          <div class="filter-label" style="margin-bottom: 8px;">1. 3エリア別 掲載件数バランス（サンプル12件）</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">${renderRows(areas)}</div>
+        </div>
+        <div style="border-top: 1px solid var(--border); padding-top: 14px;">
+          <div class="filter-label" style="margin-bottom: 8px;">2. LLMバッチ判定 × Pythonクロス検算の振り分け内訳</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">${renderRows(renos)}</div>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-top: 10px;">
+            備考欄に「リフォーム済」と書かれていても、トイレ単体交換や塗装のみの物件（4件）は水回り3点一式リノベ済から自動除外し、誤表示を防いでいます。
+          </p>
+        </div>
+      `;
+      document.getElementById("statsModal").classList.add("open");
+    }
+
+    function closeStatsModal() {
+      document.getElementById("statsModal").classList.remove("open");
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("物件要旨をクリップボードにコピーしました");
+        }).catch(() => {
+          legacyCopy(text);
+        });
+      } else {
+        legacyCopy(text);
+      }
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("物件要旨をクリップボードにコピーしました");
+      } catch (e) {
+        showToast("コピーに失敗しました");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportFilteredCsv() {
+      const list = getFilteredList();
+      if (list.length === 0) {
+        showToast("出力対象の物件がありません");
+        return;
+      }
+      const headers = ["管理番号", "エリア", "物件種別", "物件名", "価格(万円)", "間取り・面積", "築年数", "リノベ判定区分", "月々返済目安(円)"];
+      const rows = list.map((p) => [
+        p.no,
+        p.area,
+        p.type,
+        p.title,
+        String(p.price),
+        formatAreaSpec(p),
+        p.ageLabel,
+        p.renoBadgeText,
+        String(calcMonthlyPayment(p.price, state.rate, state.years))
+      ]);
+      const csvBody = "\uFEFF" + [headers, ...rows]
+        .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+        .join("\r\n");
+
+      const blob = new Blob([csvBody], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mirai_estate_filtered_sample.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`絞り込み結果（${list.length}件）をUTF-8 BOM付CSVで出力しました`);
+    }
+
+    function bindChipGroup(containerId, stateKey, activeClass) {
+      const container = document.getElementById(containerId);
+      container.addEventListener("click", (ev) => {
+        const btn = ev.target.closest(".chip");
+        if (!btn) return;
+        container.querySelectorAll(".chip").forEach((c) => {
+          c.classList.remove("active", "active-emerald");
+        });
+        btn.classList.add(activeClass);
+        state[stateKey] = btn.getAttribute("data-val") || "ALL";
+        renderGrid();
+      });
+    }
+
+    bindChipGroup("areaChips", "area", "active");
+    bindChipGroup("typeChips", "type", "active");
+    bindChipGroup("renoChips", "reno", "active-emerald");
+    bindChipGroup("priceChips", "price", "active");
+
+    document.getElementById("keywordInput").addEventListener("input", (ev) => {
+      state.keyword = ev.target.value || "";
+      renderGrid();
+    });
+
+    document.getElementById("rateSelect").addEventListener("change", (ev) => {
+      state.rate = parseFloat(ev.target.value) || 0.008;
+      renderGrid();
+    });
+
+    document.getElementById("yearsSelect").addEventListener("change", (ev) => {
+      state.years = parseInt(ev.target.value, 10) || 35;
+      renderGrid();
+    });
+
+    document.getElementById("btnResetFilters").addEventListener("click", () => {
+      state.area = "ALL";
+      state.type = "ALL";
+      state.reno = "ALL";
+      state.price = "ALL";
+      state.keyword = "";
+      document.getElementById("keywordInput").value = "";
+      ["areaChips", "typeChips", "priceChips"].forEach((id) => {
+        const wrap = document.getElementById(id);
+        wrap.querySelectorAll(".chip").forEach((c, idx) => c.classList.toggle("active", idx === 0));
+      });
+      const renoWrap = document.getElementById("renoChips");
+      renoWrap.querySelectorAll(".chip").forEach((c, idx) => c.classList.toggle("active-emerald", idx === 0));
+      renderGrid();
+      showToast("検索・絞り込み条件をリセットしました");
+    });
+
+    document.getElementById("btnOpenStats").addEventListener("click", openStatsModal);
+    document.getElementById("btnCloseStats").addEventListener("click", closeStatsModal);
+    document.getElementById("btnCloseStatsBottom").addEventListener("click", closeStatsModal);
+    document.getElementById("btnCloseDetail").addEventListener("click", closeDetailModal);
+
+    document.getElementById("detailModal").addEventListener("click", (ev) => {
+      if (ev.target.id === "detailModal") closeDetailModal();
+    });
+    document.getElementById("statsModal").addEventListener("click", (ev) => {
+      if (ev.target.id === "statsModal") closeStatsModal();
+    });
+
+    document.getElementById("btnPrintList").addEventListener("click", () => window.print());
+    document.getElementById("btnPrintDetail").addEventListener("click", () => window.print());
+    document.getElementById("btnExportCsv").addEventListener("click", exportFilteredCsv);
+
+    document.getElementById("btnCopySummary").addEventListener("click", () => {
+      const p = PROPERTIES.find((item) => item.no === state.activeNo);
+      if (!p) return;
+      const monthly = calcMonthlyPayment(p.price, state.rate, state.years).toLocaleString();
+      const summary = `[${p.no}] ${p.title} | 価格:${p.price.toLocaleString()}万円（月々約${monthly}円） | ${formatAreaSpec(p)} | 判定:${p.renoBadgeText}`;
+      copyTextFallback(summary);
+    });
+
+    document.getElementById("btnMockPortal").addEventListener("click", () => {
+      showToast("検証用テストページのため外部HP遷移は抑止しています（本番ではHTTP 200確認済の個別物件URLへ遷移）");
+    });
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") {
+        closeDetailModal();
+        closeStatsModal();
+      }
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
