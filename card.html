@@ -461,8 +461,8 @@
         <span id="worldStatusText" class="truncate accent-1">SANO AI-STUDIO // 2026.12.05</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="soundToggleBtn" type="button" class="px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white hover:bg-white/20 transition" title="音声切替">
-          🔇
+        <button id="soundToggleBtn" type="button" class="px-2.5 py-1 rounded-md bg-white/10 border border-white/20 text-white hover:bg-white/20 transition" title="効果音切替" aria-label="効果音切替">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
         </button>
       </div>
     </div>
@@ -493,6 +493,9 @@
           </p>
           <p class="mt-1 text-[11px] text-white/75">
             静岡県富士宮市 ／ Mavic 3 Pro ／ 東空運航第29936号
+          </p>
+          <p class="mt-1 text-[11px] font-bold accent-2">
+            ドロビジアワード2026「ナイストライ賞」受賞
           </p>
         </div>
       </div>
@@ -526,18 +529,18 @@
     <section class="glass-card p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div>
-          <span class="text-[10px] font-black tracking-widest accent-2 uppercase">REAL GSI MAP</span>
+          <span class="text-[10px] font-black tracking-widest accent-2">国土地理院 現場マップ</span>
           <h2 class="text-sm font-black text-white">DIPSコックピット（国土地理院・現在地）</h2>
         </div>
         <button id="locateBtn" type="button" class="px-3 py-1.5 rounded-lg btn-glass-accent text-[11px] font-black active:scale-95 whitespace-nowrap shrink-0">
-          <span>📍 現在地GPS＋住所取得</span>
+          <span>現在地GPS＋住所取得</span>
         </button>
       </div>
 
       <div class="flex items-center gap-1.5">
-        <input id="gsiAddrInput" type="text" placeholder="住所・地名でピンポイント移動（例：大中里6、石廊崎、東京駅）" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-white/25 text-xs text-white" style="min-width:0;outline:none;" />
+        <input id="gsiAddrInput" type="text" placeholder="住所・地名で移動（例：上野、石廊崎、富士宮）" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-white/25 text-xs text-white" style="min-width:0;outline:none;" />
         <button id="gsiAddrSearchBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/20 text-white border border-white/40 text-xs font-black whitespace-nowrap shrink-0">
-          🔍 検索移動
+          検索移動
         </button>
       </div>
 
@@ -578,7 +581,7 @@
 
       <a href="https://www.youtube.com/channel/UC-9WcpgmQ5-moLjSO1ZMvrw" target="_blank" rel="noopener noreferrer" data-category="drone ai" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="w-9 h-9 rounded-lg bg-red-500/25 border border-red-400/50 flex items-center justify-center text-red-300 font-black text-xs shrink-0">YT</span>
+          <span class="w-9 h-9 rounded-lg bg-red-500/25 border border-red-400/50 flex items-center justify-center text-red-300 font-black text-xs shrink-0">動画</span>
           <div class="min-w-0">
             <div class="text-sm font-extrabold truncate text-white">杖つき男（ドローン実務・怪異録）</div>
             <div class="text-[11px] text-white/70 truncate">DIPS解説・廃墟空撮・レブル1100 MV</div>
@@ -589,7 +592,7 @@
 
       <a href="https://www.youtube.com/channel/UCvwFY0UkHUdPgikGPXF7X6Q" target="_blank" rel="noopener noreferrer" data-category="ai" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="w-9 h-9 rounded-lg bg-cyan-500/25 border border-cyan-400/50 flex items-center justify-center text-cyan-200 font-black text-xs shrink-0">YT</span>
+          <span class="w-9 h-9 rounded-lg bg-cyan-500/25 border border-cyan-400/50 flex items-center justify-center text-cyan-200 font-black text-xs shrink-0">動画</span>
           <div class="min-w-0">
             <div class="text-sm font-extrabold truncate text-white">SANO AI-Studio（0円AI自動化）</div>
             <div class="text-[11px] text-white/70 truncate">AI丸投げの失敗実録・動画自動生成</div>
@@ -600,7 +603,7 @@
 
       <a href="https://www.youtube.com/channel/UCgayX6CzaEZsOG0pTFJbvRQ" target="_blank" rel="noopener noreferrer" data-category="ai" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="w-9 h-9 rounded-lg bg-purple-500/25 border border-purple-400/50 flex items-center justify-center text-purple-200 font-black text-xs shrink-0">YT</span>
+          <span class="w-9 h-9 rounded-lg bg-purple-500/25 border border-purple-400/50 flex items-center justify-center text-purple-200 font-black text-xs shrink-0">動画</span>
           <div class="min-w-0">
             <div class="text-sm font-extrabold truncate text-white">夜凪の深夜タクシー（ホラーアニメ）</div>
             <div class="text-[11px] text-white/70 truncate">90年代アニメ風ダークノワール怪談</div>
@@ -627,7 +630,7 @@
 
       <a href="https://www.amazon.co.jp/dp/B0HRBW7X9L" target="_blank" rel="noopener noreferrer" data-category="drone" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="w-9 h-9 rounded-lg bg-yellow-400/25 border border-yellow-400/50 flex items-center justify-center text-yellow-200 font-black text-[10px] shrink-0">KDP</span>
+          <span class="w-9 h-9 rounded-lg bg-yellow-400/25 border border-yellow-400/50 flex items-center justify-center text-yellow-200 font-black text-[10px] shrink-0">書籍</span>
           <div class="min-w-0">
             <div class="text-sm font-extrabold truncate text-white">一番やさしい ドローンの手続きと現場トラブル0円解決本</div>
             <div class="text-[11px] text-white/70 truncate">Amazon Kindle 発売中（第2巻）</div>
@@ -636,9 +639,20 @@
         <span class="accent-2 font-black pl-2">→</span>
       </a>
 
+      <a href="https://www.amazon.co.jp/dp/B0HS4MT2T4" target="_blank" rel="noopener noreferrer" data-category="ai" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-9 h-9 rounded-lg bg-amber-500/25 border border-amber-300/40 flex items-center justify-center text-amber-200 font-black text-[10px] shrink-0">書籍</span>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold truncate text-white">45万円の最新PCは買うな！古いPC2台連携の作り方</div>
+            <div class="text-[11px] text-white/70 truncate">Amazon Kindle 発売中（第3巻・新刊）</div>
+          </div>
+        </div>
+        <span class="accent-2 font-black pl-2">→</span>
+      </a>
+
       <a href="https://www.amazon.co.jp/dp/B0HQWJ5NHH" target="_blank" rel="noopener noreferrer" data-category="ai" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="w-9 h-9 rounded-lg bg-cyan-500/25 border border-cyan-400/50 flex items-center justify-center text-cyan-200 font-black text-[10px] shrink-0">KDP</span>
+          <span class="w-9 h-9 rounded-lg bg-cyan-500/25 border border-cyan-400/50 flex items-center justify-center text-cyan-200 font-black text-[10px] shrink-0">書籍</span>
           <div class="min-w-0">
             <div class="text-sm font-extrabold truncate text-white">毎月サーバー代と外注費を払うのをやめました。</div>
             <div class="text-[11px] text-white/70 truncate">Amazon Kindle 発売中（第1巻）</div>
@@ -649,7 +663,7 @@
 
       <a href="https://t508697231-ctrl.github.io/portfolio/" target="_blank" rel="noopener noreferrer" data-category="ai drone" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="w-9 h-9 rounded-lg bg-white/15 border border-white/30 flex items-center justify-center text-white font-black text-[10px] shrink-0">WEB</span>
+          <span class="w-9 h-9 rounded-lg bg-white/15 border border-white/30 flex items-center justify-center text-white font-black text-[10px] shrink-0">公式</span>
           <div class="min-w-0">
             <div class="text-sm font-extrabold truncate text-white">公式ポートフォリオ（全実績一覧）</div>
             <div class="text-[11px] text-white/70 truncate">不動産507件自動化・アニメOPサンプル</div>
@@ -660,13 +674,46 @@
 
       <a href="https://t508697231.booth.pm/" target="_blank" rel="noopener noreferrer" data-category="ai" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="w-9 h-9 rounded-lg bg-rose-500/25 border border-rose-400/50 flex items-center justify-center text-rose-200 font-black text-[10px] shrink-0">SHOP</span>
+          <span class="w-9 h-9 rounded-lg bg-rose-500/25 border border-rose-400/50 flex items-center justify-center text-rose-200 font-black text-[10px] shrink-0">販売</span>
           <div class="min-w-0">
             <div class="text-sm font-extrabold truncate text-white">BOOTH｜買い切りDX・動画制作ツール</div>
             <div class="text-[11px] text-white/70 truncate">YMM4ビルダー・オフライン会計レジ等</div>
           </div>
         </div>
         <span class="text-rose-200 font-black pl-2">→</span>
+      </a>
+
+      <a href="https://coconala.com/services/4512442" target="_blank" rel="noopener noreferrer" data-category="drone ai" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-9 h-9 rounded-lg bg-emerald-500/25 border border-emerald-300/40 flex items-center justify-center text-emerald-200 font-black text-[10px] shrink-0">相談</span>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold truncate text-white">法人ドローン多機体 期限・点検台帳構築</div>
+            <div class="text-[11px] text-white/70 truncate">3年更新・リモートID・保守終了を1画面整理</div>
+          </div>
+        </div>
+        <span class="text-emerald-200 font-black pl-2">→</span>
+      </a>
+
+      <a href="https://coconala.com/services/4490553" target="_blank" rel="noopener noreferrer" data-category="ai" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-9 h-9 rounded-lg bg-sky-500/25 border border-sky-300/40 flex items-center justify-center text-sky-200 font-black text-[10px] shrink-0">相談</span>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold truncate text-white">新旧データ自動突合・単一HTML台帳開発</div>
+            <div class="text-[11px] text-white/70 truncate">サーバー代0円・外部送信なしの手元ツール構築</div>
+          </div>
+        </div>
+        <span class="text-sky-200 font-black pl-2">→</span>
+      </a>
+
+      <a href="https://coconala.com/services/4543484" target="_blank" rel="noopener noreferrer" data-category="ai drone" class="need-item glass-card flex items-center justify-between p-3.5 hover:bg-white/10 transition">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-9 h-9 rounded-lg bg-violet-500/25 border border-violet-300/40 flex items-center justify-center text-violet-200 font-black text-[10px] shrink-0">相談</span>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold truncate text-white">動く立体図解・PR解説動画 制作相談</div>
+            <div class="text-[11px] text-white/70 truncate">空撮素材や業務手順を分かりやすい図解映像へ</div>
+          </div>
+        </div>
+        <span class="text-violet-200 font-black pl-2">→</span>
       </a>
 
       <div class="grid grid-cols-2 gap-2 pt-1">
@@ -876,7 +923,7 @@
       if (soundToggleBtn) {
         soundToggleBtn.addEventListener('click', function () {
           soundEnabled = !soundEnabled;
-          soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+          soundToggleBtn.innerHTML = soundEnabled ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>' : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
           if (soundEnabled) playSirenSound();
         });
       }
@@ -1216,7 +1263,8 @@
         { k: '朝霧', lat: 35.40850, lng: 138.59100, name: '静岡県富士宮市根原 朝霧アリーナ特設H地点' },
         { k: '富士宮', lat: 35.22210, lng: 138.61430, name: '静岡県富士宮市宮町 浅間大社周辺H地点' },
         { k: '世田谷', lat: 35.62650, lng: 139.63280, name: '東京都世田谷区用賀 対象敷地H地点' },
-        { k: '東京', lat: 35.68124, lng: 139.76712, name: '東京都千代田区丸の内 東京駅周辺H地点' }
+        { k: '東京', lat: 35.68124, lng: 139.76712, name: '東京都千代田区丸の内 東京駅周辺H地点' },
+        { k: '上野', lat: 35.71066, lng: 139.77302, name: '東京都台東区上野 不忍池周辺H地点' }
       ];
 
       function runGsiAddressSearch() {
@@ -1353,7 +1401,7 @@
             'EMAIL;TYPE=WORK:t508697231@gmail.com',
             'ADR;TYPE=WORK:;;富士宮市;静岡県;;日本',
             'URL:' + PORTFOLIO_URL,
-            'NOTE:LINE https://line.me/ti/p/6OCGt26Kw1 / YouTube 杖つき男・SANO AI-Studio・夜凪',
+            'NOTE:LINE https://line.me/ti/p/6OCGt26Kw1 / note https://note.com/sano_aistudio / Kindle全3巻発売中',
             'END:VCARD'
           ].join('\r\n');
           var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
