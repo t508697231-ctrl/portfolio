@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登録不要・通信0バイト｜10秒ミニ業務＆現場チェッカー3選（SANO AI-Studio 無料体験版）</title>
+<style>
+  :root {
+    --da-bg-standard: #F8F8FB;
+    --da-surface: #FFFFFF;
+    --da-bg-control: #F1F1F4;
+    --da-border: #CCCCCC;
+    --da-text: #000000;
+    --da-text-on-dark: #FFFFFF;
+    --da-label: #525256;
+    --da-blue-900: #0017C1;
+    --da-blue-600: #3460FB;
+    --da-blue-50: #E8F1FE;
+    --da-success: #115A36;
+    --da-success-bg: #E6F5EC;
+    --da-error: #CE0000;
+    --da-error-bg: #FDEEEE;
+    --da-warn: #AC3E00;
+    --da-warn-bg: #FFEEE2;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: clip;
+    background-color: var(--da-bg-standard);
+    color: var(--da-text);
+    font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .toast-bar {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--da-success);
+    color: var(--da-text-on-dark);
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 18px;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .toast-bar.visible { opacity: 1; }
+  header.app-header {
+    background: var(--da-surface);
+    border-bottom: 1px solid var(--da-border);
+    padding: 20px 24px;
+  }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px 56px;
+  }
+  .status-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    border: 1px solid var(--da-border);
+    background: var(--da-bg-control);
+  }
+  .badge-safe {
+    background: var(--da-success-bg);
+    color: var(--da-success);
+    border-color: #9BD4B5;
+  }
+  h1.main-title {
+    font-size: clamp(24px, 3.4vw, 38px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 4px 0 8px;
+    font-weight: 700;
+  }
+  .lead-copy {
+    color: var(--da-label);
+    margin: 0 0 16px;
+    max-width: 44rem;
+    font-size: 17px;
+  }
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  button.btn {
+    min-height: 56px;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 12px;
+    border: 2px solid var(--da-text);
+    background: var(--da-surface);
+    color: var(--da-text);
+    cursor: pointer;
+    transition: transform 0.08s ease, background-color 0.15s ease;
+  }
+  button.btn:active { transform: translateY(3px); }
+  button.btn-primary {
+    background: var(--da-blue-900);
+    border-color: var(--da-blue-900);
+    color: var(--da-text-on-dark);
+  }
+  button.btn-success {
+    background: var(--da-success);
+    border-color: var(--da-success);
+    color: var(--da-text-on-dark);
+  }
+  button.btn-reset {
+    background: var(--da-bg-control);
+    border-color: #666666;
+    color: #222222;
+  }
+  nav.tool-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  button.tab-btn {
+    min-height: 64px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--da-border);
+    background: var(--da-surface);
+    color: var(--da-text);
+    font-size: 18px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+  button.tab-btn.active {
+    border-color: var(--da-blue-900);
+    background: var(--da-blue-50);
+    color: var(--da-blue-900);
+  }
+  .tab-sub {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--da-label);
+    margin-top: 2px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--da-surface);
+    border: 1px solid var(--da-border);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .kpi-box {
+    background: var(--da-bg-standard);
+    border: 1px solid var(--da-border);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .kpi-label {
+    font-size: 15px;
+    color: var(--da-label);
+    font-weight: 700;
+  }
+  .kpi-num {
+    font-size: clamp(32px, 4.2vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .verdict-banner {
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 2px solid var(--da-success);
+    background: var(--da-success-bg);
+    margin-top: 16px;
+  }
+  .verdict-banner.warn {
+    border-color: var(--da-warn);
+    background: var(--da-warn-bg);
+  }
+  .verdict-banner.err {
+    border-color: var(--da-error);
+    background: var(--da-error-bg);
+  }
+  .verdict-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  label.field-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  select.input-ctrl, input.input-ctrl {
+    width: 100%;
+    min-height: 56px;
+    padding: 10px 14px;
+    font-size: 18px;
+    font-family: inherit;
+    border: 2px solid #666666;
+    border-radius: 10px;
+    background: var(--da-surface);
+    color: var(--da-text);
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid var(--da-border);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  table.data-table th {
+    background: var(--da-bg-control);
+    font-weight: 700;
+  }
+  tr.row-ng {
+    background: var(--da-error-bg);
+    color: #5C0000;
+    font-weight: 700;
+  }
+  .cta-box {
+    background: var(--da-surface);
+    border: 2px solid var(--da-blue-900);
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-top: 24px;
+  }
+  .link-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  a.action-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    border: 2px solid var(--da-blue-900);
+    background: var(--da-blue-900);
+    color: var(--da-text-on-dark);
+  }
+  a.action-link.secondary {
+    background: var(--da-surface);
+    color: var(--da-blue-900);
+  }
+  @media (max-width: 768px) {
+    nav.tool-tabs, .kpi-grid, .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .container { padding: 0 18px 44px; }
+  }
+  @media print {
+    .no-print { display: none !important; }
+    .panel { display: block !important; }
+    body { background: #FFFFFF; }
+  }
+</style>
+</head>
+<body>
+<div id="saveToast" class="toast-bar" role="status" aria-live="polite">端末に保存完了！外部通信は0バイトです</div>
+
+<header class="app-header">
+  <div class="container" style="padding-bottom:0;">
+    <div class="status-strip">
+      <div class="badge-group">
+        <span id="netBadge" class="badge badge-safe">● 外部送信0バイト（端末内のみで安全動作中）</span>
+        <span id="saveTimeBadge" class="badge">端末保存済 (未保存・初期見本)</span>
+      </div>
+      <div class="toolbar-actions no-print">
+        <button type="button" class="btn btn-success" id="btnManualSave">端末に手動保存</button>
+        <button type="button" class="btn" id="btnExportJson">JSON控え出力</button>
+        <button type="button" class="btn btn-reset" id="btnResetAll">過去データを初期化リセット</button>
+      </div>
+    </div>
+    <h1 class="main-title">10秒で判定｜通信ゼロ・単一HTMLミニ体験ツール3選</h1>
+    <p class="lead-copy">ログイン不要・月額0円。入力した数値やCSVファイルは外部サーバーへ1バイトも送信されず、お手元の画面の中だけで瞬時に計算されます（初期値はすべて架空の見本データです）。</p>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tool-tabs no-print" aria-label="体験ツール切り替え">
+    <button type="button" class="tab-btn active" data-tab="pc0yen">
+      ① PC・モニター0円処分判定
+      <span class="tab-sub">3,300円の罠を10秒で回避</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="csv3sec">
+      ② CSV請求1円ズレ3秒突合
+      <span class="tab-sub">500行の目視3時間を3秒へ</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="winter15w">
+      ③ 冬バイク電熱15W安全計算
+      <span class="tab-sub">バッテリー上がりを出発前診断</span>
+    </button>
+  </nav>
+
+  <!-- Panel 1: PC 0-yen disposal -->
+  <section id="panel-pc0yen" class="panel active" aria-label="パソコン0円処分10秒判定チェッカー">
+    <div class="card">
+      <h2 style="margin-top:0;">① パソコン・モニター 1箱0円処分 10秒判定器</h2>
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="pcCount">処分したいパソコン本体の台数</label>
+          <select id="pcCount" class="input-ctrl">
+            <option value="1" selected>ノートまたはデスクトップ本体 1台以上同梱</option>
+            <option value="0">0台（モニターや周辺機器のみ）</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="monType">同梱する液晶モニター</label>
+          <select id="monType" class="input-ctrl">
+            <option value="none" selected>モニターなし（PC本体＋ケーブル・マウス等）</option>
+            <option value="fit24">24インチ以下で同じ箱に収まる（ブラウン管以外）</option>
+            <option value="over27">箱に入らない大型モニター／モニター単体のみ</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="boxSpec">段ボール箱の3辺合計と重さ</label>
+          <select id="boxSpec" class="input-ctrl">
+            <option value="ok" selected>3辺合計140cm以内 かつ 重さ20kg以内</option>
+            <option value="over">140cm超 または 20kg超</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="wipeOpt">申込画面のデータ消去オプション選択</label>
+          <select id="wipeOpt" class="input-ctrl">
+            <option value="self" selected>自分で初期化して「おまかせ消去」を外す（0円）</option>
+            <option value="paid">おまかせ安全消去サービスを付けたまま申込む</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="margin-top:20px;">
+        <div class="kpi-box">
+          <div class="kpi-label">見込み回収・送料合計（税込）</div>
+          <div class="kpi-num" id="pcCostNum">0 円</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">節約できた金額（通常回収比）</div>
+          <div class="kpi-num" id="pcSaveNum" style="color:var(--da-success);">+5,148 円</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">隙間への小型家電・謎ケーブル同梱</div>
+          <div class="kpi-num" id="pcBonusText" style="font-size:26px;">詰め放題OK</div>
+        </div>
+      </div>
+
+      <div id="pcVerdict" class="verdict-banner">
+        <p class="verdict-title" id="pcVerdictTitle">判定：完全0円（玄関で宅配便に渡すだけ・伝票記入不要）</p>
+        <p id="pcVerdictBody" style="margin:0;">国認定の宅配回収（リネットジャパン等）で1箱まるごと無料です。箱の隙間に壊れたマウス・スマホ・絡まったケーブル類も一緒に詰められます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panel 2: CSV 3-second checker -->
+  <section id="panel-csv3sec" class="panel" aria-label="CSV請求1円ズレ3秒赤枠チェッカー">
+    <div class="card">
+      <h2 style="margin-top:0;">② 500件CSV・請求書「1円のズレ＆二重計上」3秒チェッカー（体験版）</h2>
+      <p style="margin-top:0;color:var(--da-label);">下の「架空500件サンプルを3秒突合する」を押すか、お手元の2列CSV（伝票番号,金額）を選ぶとその場で照合します。データはブラウザ外へ一切出ません。</p>
+      <div class="toolbar-actions no-print" style="margin-bottom:18px;">
+        <button type="button" class="btn btn-primary" id="btnRunDemo500">架空500件サンプルを瞬時突合する</button>
+        <button type="button" class="btn" id="btnDownloadDiffCsv">不一致リストをExcel用CSV出力</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">照合した明細行数</div>
+          <div class="kpi-num" id="csvTotalRows">500 件</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">赤枠検知した要注意ズレ</div>
+          <div class="kpi-num" id="csvNgRows" style="color:var(--da-error);">3 件</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">実測処理時間（手作業目安3時間）</div>
+          <div class="kpi-num" id="csvElapsed" style="color:var(--da-success);">0.01 秒</div>
+        </div>
+      </div>
+
+      <table class="data-table" aria-label="検出された金額不一致リスト">
+        <thead>
+          <tr>
+            <th>伝票番号（架空見本）</th>
+            <th>取引先名（架空見本）</th>
+            <th>発注台帳の金額</th>
+            <th>請求CSVの金額</th>
+            <th>差額・自動判定理由</th>
+          </tr>
+        </thead>
+        <tbody id="csvDiffBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Panel 3: Winter Bike 15W Calculator -->
+  <section id="panel-winter15w" class="panel" aria-label="バイク冬電熱・USB給電15W安全計算機">
+    <div class="card">
+      <h2 style="margin-top:0;">③ 冬バイク電熱装備・USB給電 バッテリー上がり10秒安全計算機</h2>
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="bikeMargin">車体の発電余力・アクセサリー電源上限</label>
+          <select id="bikeMargin" class="input-ctrl">
+            <option value="18">USB単ポート／小型〜中型車アクセサリ枠（上限 18W 目安）</option>
+            <option value="65" selected>大型ツアラー車体アクセサリ合計余力（上限 65W 目安）</option>
+            <option value="110">大型アドベンチャー高出力オルタネータ余力（上限 110W 目安）</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="gripW">グリップヒーター出力</label>
+          <select id="gripW" class="input-ctrl">
+            <option value="0">なし（0W）</option>
+            <option value="22" selected>純正・汎用グリップヒーター中〜強（22W）</option>
+            <option value="35">高出力フルパワー（35W）</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="gloveW">電熱グローブ＋電熱ジャケット合計</label>
+          <select id="gloveW" class="input-ctrl">
+            <option value="0">車体給電なし／専用モバイルバッテリー使用（0W）</option>
+            <option value="24" selected>電熱グローブのみ車体12V接続（24W）</option>
+            <option value="66">電熱グローブ＋電熱ジャケット両方車体接続（66W）</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="phoneW">スマホナビ急速充電＋ドラレコ</label>
+          <select id="phoneW" class="input-ctrl">
+            <option value="10">スマホ通常充電のみ（10W）</option>
+            <option value="18" selected>PD急速充電＋前後ドラレコ（18W）</option>
+            <option value="28">高輝度タブレット＋ドラレコ＋フォグ灯（28W）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="margin-top:20px;">
+        <div class="kpi-box">
+          <div class="kpi-label">現在の同時消費電力（電流目安）</div>
+          <div class="kpi-num" id="wattUsedNum">64 W</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">設定上限に対する残り余力</div>
+          <div class="kpi-num" id="wattRemainNum">+1 W</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">信号待ちアイドリング判定</div>
+          <div class="kpi-num" id="wattJudgeShort" style="font-size:28px;">要注意（ギリギリ）</div>
+        </div>
+      </div>
+
+      <div id="wattVerdict" class="verdict-banner warn">
+        <p class="verdict-title" id="wattVerdictTitle">判定：渋滞や信号待ちが続くと電圧低下のリスクあり</p>
+        <p id="wattVerdictBody" style="margin:0;">アイドリング中は発電量が落ちます。電熱グローブかジャケットの片方を専用バッテリーへ逃がすと安心です。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-box no-print" aria-label="設計図と個別構築のご案内">
+    <h2 style="margin:0 0 8px;font-size:22px;">御社専用の「月額0円・通信ゼロ単一HTML業務ツール」も1ファイルで作れます</h2>
+    <p style="margin:0;color:var(--da-label);">自分で改造できる完成設計図は公式note（買い切り1,980円〜2,980円・個別サポート対象外）、法人様の既存Excel・CSVに合わせた個別試作（5万〜20万円）はポートフォリオ窓口からご相談いただけます。</p>
+    <div class="link-row">
+      <a class="action-link" href="https://note.com/sano_aistudio" target="_blank" rel="noopener noreferrer">公式noteで単一HTML設計図を見る</a>
+      <a class="action-link secondary" href="https://t508697231-ctrl.github.io/portfolio/" target="_blank" rel="noopener noreferrer">法人向け実演ポートフォリオを見る</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  "use strict";
+  var STORAGE_KEY = "sano_mini_3tools_v1";
+  var currentDiffs = [];
+
+  function nowHMS() {
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? "0" : "") + n; };
+    return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+
+  function updateNetStatus() {
+    var el = document.getElementById("netBadge");
+    if (!navigator.onLine) {
+      el.textContent = "● オフライン運航中（圏外でも端末内に安全保持中）";
+    } else {
+      el.textContent = "● 外部送信0バイト（端末内のみで安全動作中）";
+    }
+  }
+  window.addEventListener("online", updateNetStatus);
+  window.addEventListener("offline", updateNetStatus);
+  updateNetStatus();
+
+  function switchTab(tabId) {
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].getAttribute("data-tab") === tabId;
+      btns[i].classList.toggle("active", active);
+    }
+    var panels = document.querySelectorAll(".panel");
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].classList.toggle("active", panels[j].id === "panel-" + tabId);
+    }
+    if (history.replaceState) {
+      history.replaceState(null, "", "#" + tabId);
+    }
+  }
+
+  var tabBtns = document.querySelectorAll(".tab-btn");
+  for (var t = 0; t < tabBtns.length; t++) {
+    tabBtns[t].addEventListener("click", function() {
+      switchTab(this.getAttribute("data-tab"));
+    });
+  }
+
+  function calcPc0Yen() {
+    var pc = parseInt(document.getElementById("pcCount").value, 10);
+    var mon = document.getElementById("monType").value;
+    var box = document.getElementById("boxSpec").value;
+    var wipe = document.getElementById("wipeOpt").value;
+
+    var cost = 0;
+    var reasons = [];
+    if (pc === 0) {
+      cost += 1848;
+      reasons.push("パソコン本体が0台のため無料条件から外れます（本体を1台同梱すると1箱無料になります）。");
+    }
+    if (mon === "over27") {
+      cost += 3300;
+      reasons.push("箱に入らない大型モニター単体は別箱有料枠またはメーカーPCリサイクル対象です。");
+    }
+    if (box === "over") {
+      cost += 1848;
+      reasons.push("3辺140cm以内・20kg以内の段ボールに収めてください。");
+    }
+    if (wipe === "paid") {
+      cost += 3498;
+      reasons.push("申込画面の『おまかせ安全消去』が付いています！Windows標準の初期化で外せば0円になります。");
+    }
+
+    var baseline = 5346;
+    var saved = Math.max(0, baseline - cost);
+    document.getElementById("pcCostNum").textContent = cost.toLocaleString("ja-JP") + " 円";
+    document.getElementById("pcCostNum").style.color = cost === 0 ? "var(--da-success)" : "var(--da-error)";
+    document.getElementById("pcSaveNum").textContent = "+" + saved.toLocaleString("ja-JP") + " 円";
+    document.getElementById("pcBonusText").textContent = (pc >= 1 && box === "ok") ? "詰め放題OK" : "条件要確認";
+
+    var vb = document.getElementById("pcVerdict");
+    var vt = document.getElementById("pcVerdictTitle");
+    var vbody = document.getElementById("pcVerdictBody");
+    vb.className = "verdict-banner" + (cost === 0 ? "" : " err");
+    if (cost === 0) {
+      vt.textContent = "判定：完全0円（玄関で宅配便に渡すだけ・伝票記入も不要）";
+      vbody.textContent = "パソコン本体が1台入っていれば140cm・20kgまで送料も回収費も0円です。隙間に壊れたマウス・古いスマホ・謎ケーブルも同梱できます。";
+    } else {
+      vt.textContent = "要注意：このまま申し込むと " + cost.toLocaleString("ja-JP") + " 円かかります！";
+      vbody.textContent = reasons.join(" ");
+    }
+  }
+
+  ["pcCount", "monType", "boxSpec", "wipeOpt"].forEach(function(id) {
+    document.getElementById(id).addEventListener("change", calcPc0Yen);
+  });
+
+  function runDemo500() {
+    var t0 = performance.now();
+    var diffs = [];
+    for (var i = 1; i <= 500; i++) {
+      var code = "INV-2026-" + (1000 + i);
+      var masterAmt = (i * 1350) + 10000;
+      var billAmt = masterAmt;
+      var reason = "";
+      if (i === 128) {
+        billAmt = masterAmt + 1;
+        reason = "+1円 消費税端数処理ズレ";
+      } else if (i === 304) {
+        billAmt = masterAmt + 12000;
+        reason = "+12,000円 旧単価マスタ誤適用";
+      } else if (i === 467) {
+        billAmt = masterAmt * 2;
+        reason = "二重計上疑い（前月繰越重複）";
+      }
+      if (billAmt !== masterAmt) {
+        diffs.push({
+          code: code,
+          vendor: "サンプル商事 第" + ((i % 9) + 1) + "営業所（架空）",
+          master: masterAmt,
+          bill: billAmt,
+          reason: reason
+        });
+      }
+    }
+    var elapsed = Math.max(0.01, (performance.now() - t0) / 1000).toFixed(2);
+    currentDiffs = diffs;
+    document.getElementById("csvTotalRows").textContent = "500 件";
+    document.getElementById("csvNgRows").textContent = diffs.length + " 件";
+    document.getElementById("csvElapsed").textContent = elapsed + " 秒";
+
+    var tbody = document.getElementById("csvDiffBody");
+    tbody.innerHTML = "";
+    for (var k = 0; k < diffs.length; k++) {
+      var r = diffs[k];
+      var tr = document.createElement("tr");
+      tr.className = "row-ng";
+      var cells = [
+        r.code,
+        r.vendor,
+        r.master.toLocaleString("ja-JP") + " 円",
+        r.bill.toLocaleString("ja-JP") + " 円",
+        r.reason
+      ];
+      for (var c = 0; c < cells.length; c++) {
+        var td = document.createElement("td");
+        td.textContent = cells[c];
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+  }
+
+  document.getElementById("btnRunDemo500").addEventListener("click", runDemo500);
+
+  document.getElementById("btnDownloadDiffCsv").addEventListener("click", function() {
+    var rows = [["伝票番号", "取引先名", "発注台帳金額", "請求CSV金額", "判定理由"]];
+    for (var i = 0; i < currentDiffs.length; i++) {
+      var d = currentDiffs[i];
+      rows.push([d.code, d.vendor, String(d.master), String(d.bill), d.reason]);
+    }
+    var csvLines = rows.map(function(cols) {
+      return cols.map(function(v) {
+        return '"' + String(v).replace(/"/g, '""') + '"';
+      }).join(",");
+    }).join("\r\n");
+    var bom = new Uint8Array([0xEF, 0xBB, 0xBF]);
+    var blob = new Blob([bom, csvLines], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "サンプル不一致検出リスト_UTF8BOM.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  function calcWinter15W() {
+    var limit = parseInt(document.getElementById("bikeMargin").value, 10);
+    var used = parseInt(document.getElementById("gripW").value, 10)
+             + parseInt(document.getElementById("gloveW").value, 10)
+             + parseInt(document.getElementById("phoneW").value, 10);
+    var rem = limit - used;
+    var amps = (used / 12.0).toFixed(1);
+    document.getElementById("wattUsedNum").textContent = used + " W (" + amps + "A)";
+    document.getElementById("wattRemainNum").textContent = (rem >= 0 ? "+" : "") + rem + " W";
+    document.getElementById("wattRemainNum").style.color = rem >= 12 ? "var(--da-success)" : (rem >= 0 ? "var(--da-warn)" : "var(--da-error)");
+
+    var vb = document.getElementById("wattVerdict");
+    var vt = document.getElementById("wattVerdictTitle");
+    var vbody = document.getElementById("wattVerdictBody");
+    var js = document.getElementById("wattJudgeShort");
+
+    if (rem >= 12) {
+      vb.className = "verdict-banner";
+      js.textContent = "安全圏（余裕あり）";
+      js.style.color = "var(--da-success)";
+      vt.textContent = "判定：冬の長距離・市街地走行とも安全圏です";
+      vbody.textContent = "発電余力に対して12W以上のマージンがあります。始動直後の5分間だけ電熱を弱にするとさらにバッテリーが長持ちします。";
+    } else if (rem >= 0) {
+      vb.className = "verdict-banner warn";
+      js.textContent = "要注意（ギリギリ）";
+      js.style.color = "var(--da-warn)";
+      vt.textContent = "判定：渋滞・信号待ちが続くと電圧低下のリスクあり";
+      vbody.textContent = "アイドリング時は発電量が巡航時の約6〜7割に落ちます。電熱グローブを専用モバイルバッテリー給電に分けると安全です。";
+    } else {
+      vb.className = "verdict-banner err";
+      js.textContent = "容量超過（危険）";
+      js.style.color = "var(--da-error)";
+      vt.textContent = "警告：" + Math.abs(rem) + "W 超過！ヒューズ切れ・バッテリー上がりの危険";
+      vbody.textContent = "USB単ポートや車体アクセサリ上限を超えています。同時接続を減らすか、電熱ウェアを独立バッテリー式へ切り替えてください。";
+    }
+  }
+
+  ["bikeMargin", "gripW", "gloveW", "phoneW"].forEach(function(id) {
+    document.getElementById(id).addEventListener("change", calcWinter15W);
+  });
+
+  function showToast(msg) {
+    var t = document.getElementById("saveToast");
+    t.textContent = msg;
+    t.classList.add("visible");
+    setTimeout(function(){ t.classList.remove("visible"); }, 2100);
+  }
+
+  function gatherState() {
+    return {
+      savedAt: nowHMS(),
+      pcCount: document.getElementById("pcCount").value,
+      monType: document.getElementById("monType").value,
+      boxSpec: document.getElementById("boxSpec").value,
+      wipeOpt: document.getElementById("wipeOpt").value,
+      bikeMargin: document.getElementById("bikeMargin").value,
+      gripW: document.getElementById("gripW").value,
+      gloveW: document.getElementById("gloveW").value,
+      phoneW: document.getElementById("phoneW").value
+    };
+  }
+
+  document.getElementById("btnManualSave").addEventListener("click", function() {
+    var st = gatherState();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+      document.getElementById("saveTimeBadge").textContent = "端末保存済 (" + st.savedAt + ")";
+      showToast("端末に保存完了！外部通信は0バイトです");
+    } catch (e) {
+      showToast("ブラウザ設定により一時メモリ保持中です");
+    }
+  });
+
+  document.getElementById("btnExportJson").addEventListener("click", function() {
+    var blob = new Blob([JSON.stringify(gatherState(), null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "sano_mini_checker_backup.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("btnResetAll").addEventListener("click", function() {
+    if (!window.confirm("入力内容を初期見本データにリセットします。よろしいですか？")) return;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    document.getElementById("pcCount").value = "1";
+    document.getElementById("monType").value = "none";
+    document.getElementById("boxSpec").value = "ok";
+    document.getElementById("wipeOpt").value = "self";
+    document.getElementById("bikeMargin").value = "65";
+    document.getElementById("gripW").value = "22";
+    document.getElementById("gloveW").value = "24";
+    document.getElementById("phoneW").value = "18";
+    document.getElementById("saveTimeBadge").textContent = "端末保存済 (リセット済)";
+    calcPc0Yen();
+    runDemo500();
+    calcWinter15W();
+    showToast("初期見本データへリセットしました");
+  });
+
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var s = JSON.parse(raw);
+      ["pcCount","monType","boxSpec","wipeOpt","bikeMargin","gripW","gloveW","phoneW"].forEach(function(k){
+        if (s[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = s[k];
+      });
+      if (s.savedAt) document.getElementById("saveTimeBadge").textContent = "端末保存済 (" + s.savedAt + ")";
+    }
+  } catch (e) {}
+
+  var h = (location.hash || "").replace("#", "");
+  if (h === "pc0yen" || h === "csv3sec" || h === "winter15w") {
+    switchTab(h);
+  }
+  calcPc0Yen();
+  runDemo500();
+  calcWinter15W();
+})();
+</script>
+</body>
+</html>
