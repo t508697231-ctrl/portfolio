@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>登録不要・通信0バイト｜10秒ミニ業務＆現場チェッカー3選（SANO AI-Studio 無料体験版）</title>
+<title>登録不要・通信0バイト｜10秒ミニ業務＆現場チェッカー4選（SANO AI-Studio 無料体験版）</title>
 <style>
   :root {
     --da-bg-standard: #F8F8FB;
@@ -141,10 +141,75 @@
   }
   nav.tool-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
     margin: 24px 0;
   }
+  .aiv7-ctrl-group { margin-bottom: 18px; }
+  .aiv7-ctrl-label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 18px; }
+  .aiv7-btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  button.aiv7-choice {
+    min-height: 56px;
+    padding: 10px 14px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 10px;
+    border: 2px solid #666666;
+    background: var(--da-bg-control);
+    color: var(--da-text);
+    cursor: pointer;
+    transition: transform 0.08s ease, background-color 0.12s ease;
+  }
+  button.aiv7-choice:active { transform: translateY(3px); }
+  button.aiv7-choice[aria-pressed="true"] {
+    background: var(--da-blue-900);
+    color: var(--da-text-on-dark);
+    border-color: var(--da-blue-900);
+  }
+  .aiv7-svc-card {
+    background: var(--da-surface);
+    border: 1px solid var(--da-border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .aiv7-svc-card.top-pick { border: 2px solid var(--da-blue-900); }
+  .aiv7-svc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .aiv7-svc-name { font-size: 20px; font-weight: 700; }
+  .aiv7-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .aiv7-pill-ok { background: var(--da-success-bg); color: var(--da-success); border: 1px solid #9BD4B5; }
+  .aiv7-pill-warn { background: #FFEEE2; color: #853A00; border: 1px solid #FFC199; }
+  .aiv7-pill-err { background: var(--da-error-bg); color: var(--da-error); border: 1px solid #FFBBBB; }
+  .aiv7-bar-wrap { width: 100%; height: 14px; background: var(--da-bg-control); border-radius: 7px; overflow: hidden; margin: 10px 0; }
+  .aiv7-bar-fill { height: 100%; background: var(--da-blue-900); }
+  .aiv7-bar-zero { height: 100%; width: 100%; background: var(--da-error); opacity: 0.25; }
+  .aiv7-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: var(--da-bg-standard);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .aiv7-m-lbl { font-size: 14px; color: var(--da-label); font-weight: 700; }
+  .aiv7-m-val { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .aiv7-note { font-size: 16px; color: #1A1A1A; margin: 6px 0 0; }
   button.tab-btn {
     min-height: 64px;
     padding: 12px 16px;
@@ -297,7 +362,7 @@
     color: var(--da-blue-900);
   }
   @media (max-width: 768px) {
-    nav.tool-tabs, .kpi-grid, .form-grid {
+    nav.tool-tabs, .kpi-grid, .form-grid, .aiv7-btn-grid, .aiv7-metrics {
       grid-template-columns: 1fr;
     }
     .container { padding: 0 18px 44px; }
@@ -325,7 +390,7 @@
         <button type="button" class="btn btn-reset" id="btnResetAll">過去データを初期化リセット</button>
       </div>
     </div>
-    <h1 class="main-title">10秒で判定｜通信ゼロ・単一HTMLミニ体験ツール3選</h1>
+    <h1 class="main-title">10秒で判定｜通信ゼロ・単一HTMLミニ体験ツール4選</h1>
     <p class="lead-copy">ログイン不要・月額0円。入力した数値やCSVファイルは外部サーバーへ1バイトも送信されず、お手元の画面の中だけで瞬時に計算されます（初期値はすべて架空の見本データです）。</p>
   </div>
 </header>
@@ -343,6 +408,10 @@
     <button type="button" class="tab-btn" data-tab="winter15w">
       ③ 冬バイク電熱15W安全計算
       <span class="tab-sub">バッテリー上がりを出発前診断</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="aivideo7">
+      ④ AI動画7社 実質本数10秒電卓
+      <span class="tab-sub">撮り直し込み単価＆Sora終了診断</span>
     </button>
   </nav>
 
@@ -505,11 +574,71 @@
     </div>
   </section>
 
+  <!-- Panel 4: AI Video 7 Services Real Cost & Clip Count Calculator -->
+  <section id="panel-aivideo7" class="panel" aria-label="AI動画7社実質単価＆月間完成本数10秒電卓">
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">
+        <h2 style="margin:0;">④ AI動画7社 実質単価＆月間完成本数10秒電卓</h2>
+        <span style="font-size:15px;color:var(--da-label);font-weight:700;">為替基準：1ドル＝161.86円（2026年12月28日一次裏取り）</span>
+      </div>
+      <p style="margin-top:0;color:var(--da-label);">カタログの最大秒数ではなく「動きや指の崩れによる撮り直し回数」を含めた、実際に手元に残る月間本数と1本あたり単価を7社横断で即座に比較します。</p>
+
+      <div class="no-print" style="margin-bottom:20px;">
+        <div class="aiv7-ctrl-group">
+          <span class="aiv7-ctrl-label">1. 月額予算の上限を選んでください</span>
+          <div class="aiv7-btn-grid" id="aiv7BudgetBtns">
+            <button type="button" class="aiv7-choice" data-val="free" aria-pressed="false">0円（完全無料枠のみ）</button>
+            <button type="button" class="aiv7-choice" data-val="entry" aria-pressed="true">月1,500〜2,500円（最安入門）</button>
+            <button type="button" class="aiv7-choice" data-val="mid" aria-pressed="false">月2,900〜7,000円（主力実用）</button>
+          </div>
+        </div>
+        <div class="aiv7-ctrl-group">
+          <span class="aiv7-ctrl-label">2. 作りたい動画の長さ・用途を選んでください</span>
+          <div class="aiv7-btn-grid" id="aiv7ClipBtns">
+            <button type="button" class="aiv7-choice" data-val="short" aria-pressed="true">5〜8秒（ショート・アニメ素材）</button>
+            <button type="button" class="aiv7-choice" data-val="long" aria-pressed="false">10〜30秒（長尺・セリフ演技）</button>
+            <button type="button" class="aiv7-choice" data-val="safe" aria-pressed="false">商用・規約安全性を最優先</button>
+          </div>
+        </div>
+        <div class="aiv7-ctrl-group">
+          <span class="aiv7-ctrl-label">3. 1本採用するまでの平均撮り直し回数（歩留まり倍率）</span>
+          <div class="aiv7-btn-grid" id="aiv7RetakeBtns">
+            <button type="button" class="aiv7-choice" data-val="1" aria-pressed="false">1回で一発採用（理論値）</button>
+            <button type="button" class="aiv7-choice" data-val="3" aria-pressed="true">3回に1本採用（現実平均）</button>
+            <button type="button" class="aiv7-choice" data-val="5" aria-pressed="false">5回に1本採用（厳選品質）</button>
+          </div>
+        </div>
+        <div class="toolbar-actions" style="margin-top:14px;">
+          <button type="button" class="btn btn-primary" id="btnAiv7Csv">7社比較表をExcel用CSV出力</button>
+          <button type="button" class="btn" id="btnAiv7Print">A4印刷</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">現在の条件での月間最多完成先</div>
+          <div class="kpi-num" id="aiv7BestName" style="font-size:clamp(26px,3.4vw,38px);">Google Flow</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">実質完成本数（撮り直し考慮済）</div>
+          <div class="kpi-num" id="aiv7BestClips" style="color:var(--da-success);">56.7 本/月</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">課金注意・サービス終了除外数</div>
+          <div class="kpi-num" id="aiv7Traps" style="color:var(--da-error);">1 社（実質0本）</div>
+        </div>
+      </div>
+
+      <div id="aiv7ListArea"></div>
+    </div>
+  </section>
+
   <section class="cta-box no-print" aria-label="設計図と個別構築のご案内">
     <h2 style="margin:0 0 8px;font-size:22px;">御社専用の「月額0円・通信ゼロ単一HTML業務ツール」も1ファイルで作れます</h2>
-    <p style="margin:0;color:var(--da-label);">自分で改造できる完成設計図は公式note（買い切り1,980円〜2,980円・個別サポート対象外）、法人様の既存Excel・CSVに合わせた個別試作（5万〜20万円）はポートフォリオ窓口からご相談いただけます。</p>
+    <p style="margin:0;color:var(--da-label);">自分で改造できる完成単一HTMLパッケージは公式note（1階85%無料＋2階買い切り1,980円〜2,980円・個別1on1サポート対象外）、基礎からの体系解説はAmazon Kindle実務シリーズ（定価1,250円／Kindle Unlimited 0円）、法人様の既存台帳に合わせた個別構築（5万〜20万円）はポートフォリオ窓口からご相談いただけます。</p>
     <div class="link-row">
       <a class="action-link" href="https://note.com/sano_aistudio" target="_blank" rel="noopener noreferrer">公式noteで単一HTML設計図を見る</a>
+      <a class="action-link secondary" href="https://www.amazon.co.jp/dp/B0HQWJ5NHH" target="_blank" rel="noopener noreferrer">Amazon Kindle実務シリーズを見る</a>
       <a class="action-link secondary" href="https://t508697231-ctrl.github.io/portfolio/" target="_blank" rel="noopener noreferrer">法人向け実演ポートフォリオを見る</a>
     </div>
   </section>
@@ -739,6 +868,161 @@
     setTimeout(function(){ t.classList.remove("visible"); }, 2100);
   }
 
+
+  var aiv7State = { budget: "entry", clip: "short", retake: 3 };
+  var AIV7_SERVICES = [
+    {
+      id: "flow", name: "Google Flow（Veo 3.1 Lite / Omni 1.2）", commercialOk: true,
+      tiers: {
+        free: { plan: "無料アカウント（毎日50cr補充）", yen: 0, shortTheo: 150.0, longTheo: 30.0, badge: "無料枠でも毎日補充・失敗自動返還" },
+        entry: { plan: "Google AI Plus（毎日50cr＋月200cr）", yen: 725, shortTheo: 170.0, longTheo: 36.6, badge: "月725円で1080p拡大0cr解禁" },
+        mid: { plan: "Google AI Pro（毎日50cr＋月1,000cr）", yen: 2900, shortTheo: 250.0, longTheo: 83.3, badge: "失敗1時間以内自動返還・商用安全" }
+      },
+      note: "強み：エラーや音声不良は1時間以内に自動返還。注意点：日本からは追加クレジットの単発買い足しが不可。"
+    },
+    {
+      id: "vidu", name: "Vidu（Vidu Q3 Flash / Cinematic）", commercialOk: false,
+      tiers: {
+        free: { plan: "Free（540p・透かし強制・商用不可）", yen: 0, shortTheo: 0.0, longTheo: 0.0, badge: "無料は透かし有・商用不可" },
+        entry: { plan: "Standard（月10ドル＝約1,619円・800cr）", yen: 1619, shortTheo: 80.0, longTheo: 26.6, badge: "アニメ短尺の量産コスパ最上位" },
+        mid: { plan: "Premium（月43ドル＝約6,960円・3,500cr）", yen: 6960, shortTheo: 350.0, longTheo: 116.6, badge: "オフピーク生成枠つき" }
+      },
+      note: "注意点：個人向け規約に生成物のAI学習・宣伝利用許諾条項があるため、社外秘やクライアント納品案件には不向き。"
+    },
+    {
+      id: "hailuo", name: "Hailuo AI / MiniMax（H3 音声付）", commercialOk: true,
+      tiers: {
+        free: { plan: "Free（毎日無料枠は廃止・透かし有）", yen: 0, shortTheo: 0.0, longTheo: 0.0, badge: "継続無料枠なし" },
+        entry: { plan: "Standard特価（月10.5ドル＝約1,700円・1,000cr）", yen: 1700, shortTheo: 28.5, longTheo: 14.2, badge: "音声付H3が安定・同時生成1本" },
+        mid: { plan: "Pro特価（月38ドル＝約6,151円・4,500cr）", yen: 6151, shortTheo: 128.5, longTheo: 64.2, badge: "同時生成2本対応" }
+      },
+      note: "注意点：旧94.99ドル単体無制限プランは廃止。Standardは定価14.99ドルへの更新条件を事前確認。"
+    },
+    {
+      id: "pixai", name: "PixAI（Yuzu Video 45秒 / V4.2 / Tsubaki）", commercialOk: true,
+      tiers: {
+        free: { plan: "無料会員（動画機能完全ロック・コード不可）", yen: 0, shortTheo: 0.0, longTheo: 0.0, badge: "無料会員は動画0本ロック" },
+        entry: { plan: "Starter（月9.99ドル＝約1,617円・30万cr）", yen: 1617, shortTheo: 27.2, longTheo: 1.3, badge: "30秒高画質は月1本で枯渇・非公開不可" },
+        mid: { plan: "Plus（月29.99ドル＝約4,854円・100万cr）", yen: 4854, shortTheo: 90.9, longTheo: 4.3, badge: "Video Pro＆プロンプト非公開解禁" }
+      },
+      note: "注意点：V4.2の30秒動画は1発23万〜28.8万cr消費＆失敗返金ゼロ。最初は軽量Tsubaki Flash（5秒1.1万cr）で動きを試すのが鉄則。"
+    },
+    {
+      id: "kling", name: "Kling AI（Kling 3.0 ネイティブ音声）", commercialOk: true,
+      tiers: {
+        free: { plan: "Free（月66cr・数時間待機・透かし強制）", yen: 0, shortTheo: 0.0, longTheo: 0.0, badge: "無料は商用不可・長時間待機" },
+        entry: { plan: "Standard更新価格（月8.80ドル＝約1,424円・660cr）", yen: 1424, shortTheo: 11.0, longTheo: 5.5, badge: "1080p音声10秒は3回撮り直しで月1.8本" },
+        mid: { plan: "Pro更新価格（月32.56ドル＝約5,270円・3,000cr）", yen: 5270, shortTheo: 50.0, longTheo: 25.0, badge: "実写アクション高品質" }
+      },
+      note: "注意点：初月6.99ドル特価の翌月から8.80ドルへ自動更新。単発クレジット購入のみでは商用権・透かし解除が付かない。"
+    },
+    {
+      id: "runway", name: "Runway（Gen-4.5 ※標準音声なし）", commercialOk: true,
+      tiers: {
+        free: { plan: "Free（初回125cr切りのみ・更新なし・透かし有）", yen: 0, shortTheo: 0.0, longTheo: 0.0, badge: "毎月補充なし・Gen-4.5不可" },
+        entry: { plan: "Standard（月15ドル＝約2,428円・625cr）", yen: 2428, shortTheo: 10.4, longTheo: 5.2, badge: "無制限プラン廃止・無音10秒実質1.7本" },
+        mid: { plan: "Pro（月35ドル＝約5,665円・2,250cr）", yen: 5665, shortTheo: 37.5, longTheo: 18.7, badge: "映像編集プロ向け補完枠" }
+      },
+      note: "注意点：人気のUnlimited（作り放題）は2026年6月販売終了＆12月強制移行。Gen-4.5は標準音声生成なし。"
+    },
+    {
+      id: "sora", name: "OpenAI Sora（Sora 2 ※サービス完全終了）", commercialOk: false,
+      tiers: {
+        free: { plan: "サービス終了（2026/4/26アプリ閉鎖）", yen: 0, shortTheo: 0.0, longTheo: 0.0, badge: "完全終了・0本" },
+        entry: { plan: "ChatGPT Plus（月20ドル＝約3,237円でもSora 0本）", yen: 3237, shortTheo: 0.0, longTheo: 0.0, badge: "今課金してもSora動画は0本" },
+        mid: { plan: "ChatGPT Plus/Pro（2026/9/24 APIも完全終了）", yen: 3237, shortTheo: 0.0, longTheo: 0.0, badge: "完全終了・課金厳禁" }
+      },
+      note: "重要警告：Soraは2026年4月にWeb・アプリ終了、9月にAPIも閉鎖済。今からSora目的でChatGPTへ課金しても1本も作れません。"
+    }
+  ];
+
+  function calcAiv7Rows() {
+    var rows = AIV7_SERVICES.map(function(s) {
+      var t = s.tiers[aiv7State.budget] || s.tiers.entry;
+      var theo = (aiv7State.clip === "long") ? t.longTheo : t.shortTheo;
+      if (aiv7State.clip === "safe" && !s.commercialOk) { theo = 0.0; }
+      var real = theo / aiv7State.retake;
+      var unitYen = (real > 0.05) ? Math.round(t.yen / real) : null;
+      return { s: s, t: t, theo: theo, real: real, unitYen: unitYen };
+    });
+    rows.sort(function(a, b) { return b.real - a.real || a.t.yen - b.t.yen; });
+    return rows;
+  }
+
+  function renderAivideo7() {
+    var mapIds = { budget: "aiv7BudgetBtns", clip: "aiv7ClipBtns", retake: "aiv7RetakeBtns" };
+    ["budget", "clip", "retake"].forEach(function(k) {
+      var wrap = document.getElementById(mapIds[k]);
+      if (!wrap) return;
+      Array.prototype.forEach.call(wrap.querySelectorAll("button"), function(b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-val") === String(aiv7State[k])));
+      });
+    });
+    var rows = calcAiv7Rows();
+    var maxReal = Math.max(1, rows[0].real);
+    var zeroCnt = rows.filter(function(r) { return r.real < 0.1; }).length;
+    document.getElementById("aiv7BestName").textContent = rows[0].real > 0 ? rows[0].s.name.split("（")[0] : "該当なし";
+    document.getElementById("aiv7BestClips").textContent = rows[0].real.toFixed(1) + " 本/月";
+    document.getElementById("aiv7Traps").textContent = zeroCnt + " 社（実質0本）";
+
+    var html = "";
+    rows.forEach(function(r, idx) {
+      var pct = Math.min(100, Math.round((r.real / maxReal) * 100));
+      var pillCls = r.real < 0.1 ? "aiv7-pill-err" : (idx === 0 ? "aiv7-pill-ok" : "aiv7-pill-warn");
+      var unitStr = r.unitYen === null ? "生成不可（0本）" : (r.t.yen === 0 ? "0 円 / 本" : r.unitYen.toLocaleString("ja-JP") + " 円 / 本");
+      html += '<div class="aiv7-svc-card' + (idx === 0 && r.real > 0 ? ' top-pick' : '') + '">' +
+        '<div class="aiv7-svc-head"><span class="aiv7-svc-name">' + (idx + 1) + '位：' + r.s.name + '</span>' +
+        '<span class="aiv7-pill ' + pillCls + '">' + r.t.badge + '</span></div>' +
+        '<div>対象プラン：<strong>' + r.t.plan + '</strong>（月額 ' + r.t.yen.toLocaleString("ja-JP") + ' 円）</div>' +
+        '<div class="aiv7-bar-wrap"><div class="' + (r.real < 0.1 ? 'aiv7-bar-zero' : 'aiv7-bar-fill') + '" style="width:' + (r.real < 0.1 ? 100 : Math.max(4, pct)) + '%"></div></div>' +
+        '<div class="aiv7-metrics">' +
+          '<div><div class="aiv7-m-lbl">実質完成本数（' + aiv7State.retake + '回撮り直し）</div><div class="aiv7-m-val">月 ' + r.real.toFixed(1) + ' 本</div></div>' +
+          '<div><div class="aiv7-m-lbl">1本あたり実質単価</div><div class="aiv7-m-val">' + unitStr + '</div></div>' +
+          '<div><div class="aiv7-m-lbl">カタログ理論最大数</div><div class="aiv7-m-val">月 ' + r.theo.toFixed(1) + ' 回</div></div>' +
+        '</div>' +
+        '<p class="aiv7-note">' + r.s.note + '</p></div>';
+    });
+    document.getElementById("aiv7ListArea").innerHTML = html;
+  }
+
+  function bindAiv7Group(id, key, isNum) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("click", function(e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      var v = b.getAttribute("data-val");
+      aiv7State[key] = isNum ? Number(v) : v;
+      renderAivideo7();
+    });
+  }
+  bindAiv7Group("aiv7BudgetBtns", "budget", false);
+  bindAiv7Group("aiv7ClipBtns", "clip", false);
+  bindAiv7Group("aiv7RetakeBtns", "retake", true);
+
+  document.getElementById("btnAiv7Csv").addEventListener("click", function() {
+    var rows = calcAiv7Rows();
+    var lines = [["順位", "サービス名", "プラン", "月額(円)", "実質完成本数(月)", "実質単価(円)", "理論回数", "注意点"]];
+    rows.forEach(function(r, i) {
+      var u = r.unitYen === null ? "生成不可" : String(r.unitYen);
+      lines.push([String(i + 1), r.s.name, r.t.plan, String(r.t.yen), r.real.toFixed(1), u, r.theo.toFixed(1), r.s.note]);
+    });
+    var csvBody = lines.map(function(cols) {
+      return cols.map(function(v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(",");
+    }).join("\r\n");
+    var blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csvBody], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "aivideo7_comparison_20261228.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("btnAiv7Print").addEventListener("click", function() { window.print(); });
+
   function gatherState() {
     return {
       savedAt: nowHMS(),
@@ -749,7 +1033,10 @@
       bikeMargin: document.getElementById("bikeMargin").value,
       gripW: document.getElementById("gripW").value,
       gloveW: document.getElementById("gloveW").value,
-      phoneW: document.getElementById("phoneW").value
+      phoneW: document.getElementById("phoneW").value,
+      aiv7Budget: aiv7State.budget,
+      aiv7Clip: aiv7State.clip,
+      aiv7Retake: aiv7State.retake
     };
   }
 
@@ -788,9 +1075,11 @@
     document.getElementById("gloveW").value = "24";
     document.getElementById("phoneW").value = "18";
     document.getElementById("saveTimeBadge").textContent = "端末保存済 (リセット済)";
+    aiv7State = { budget: "entry", clip: "short", retake: 3 };
     calcPc0Yen();
     runDemo500();
     calcWinter15W();
+    renderAivideo7();
     showToast("初期見本データへリセットしました");
   });
 
@@ -801,17 +1090,25 @@
       ["pcCount","monType","boxSpec","wipeOpt","bikeMargin","gripW","gloveW","phoneW"].forEach(function(k){
         if (s[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = s[k];
       });
+      if (s.aiv7Budget) aiv7State.budget = s.aiv7Budget;
+      if (s.aiv7Clip) aiv7State.clip = s.aiv7Clip;
+      if (s.aiv7Retake) aiv7State.retake = Number(s.aiv7Retake);
       if (s.savedAt) document.getElementById("saveTimeBadge").textContent = "端末保存済 (" + s.savedAt + ")";
     }
   } catch (e) {}
 
-  var h = (location.hash || "").replace("#", "");
-  if (h === "pc0yen" || h === "csv3sec" || h === "winter15w") {
-    switchTab(h);
+  function applyHashRoute() {
+    var h = (location.hash || "").replace("#", "");
+    if (h === "pc0yen" || h === "csv3sec" || h === "winter15w" || h === "aivideo7") {
+      switchTab(h);
+    }
   }
+  window.addEventListener("hashchange", applyHashRoute);
+  applyHashRoute();
   calcPc0Yen();
   runDemo500();
   calcWinter15W();
+  renderAivideo7();
 })();
 </script>
 </body>
