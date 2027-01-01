@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【登録不要10秒チェック】DIPSメンテ停止日・飛行日誌3様式＆2027航空100Wh即判定ツール</title>
+<style>
+  :root {
+    --da-bg: #F8F8FB;
+    --da-surface: #FFFFFF;
+    --da-border: #CCCCCC;
+    --da-text: #000000;
+    --da-label: #4D4D4D;
+    --da-primary: #0017C1;
+    --da-success: #115A36;
+    --da-success-bg: #E6F5EC;
+    --da-error: #CE0000;
+    --da-error-bg: #FDEEEE;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: clip;
+    background: var(--da-bg);
+    color: var(--da-text);
+    font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 20px 18px 48px; }
+  .card {
+    background: var(--da-surface);
+    border: 1px solid var(--da-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .pill {
+    display: inline-block;
+    background: #E8F1FE;
+    color: #000060;
+    border: 1px solid #7096F8;
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 8px 0; font-size: 23px; line-height: 1.35; }
+  h2 { margin: 0 0 12px 0; font-size: 19px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  label { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  input, select {
+    width: 100%;
+    min-height: 52px;
+    font-size: 18px;
+    padding: 10px 12px;
+    border: 2px solid #767676;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #000000;
+  }
+  .result {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    border: 2px solid var(--da-success);
+    background: var(--da-success-bg);
+    color: var(--da-success);
+  }
+  .result.ng {
+    border-color: var(--da-error);
+    background: var(--da-error-bg);
+    color: var(--da-error);
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: var(--da-primary);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 17px;
+    border: 2px solid #000060;
+  }
+  @media (max-width: 768px) {
+    .grid2 { grid-template-columns: 1fr; }
+    .cta-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <span class="pill">登録不要・外部通信0バイト・ブラウザ内10秒完結</span>
+    <h1>DIPSメンテ停止日・飛行日誌3様式 ＆ 2027年航空100Wh即判定チェッカー</h1>
+    <p style="margin:0; font-size:16px; color:var(--da-label);">入力値はサーバーへ一切送信されません。出発前の10秒セルフチェック用無料ツールです。</p>
+  </div>
+
+  <div class="card">
+    <h2>① 特定飛行「法定飛行日誌3様式」携行要否チェック</h2>
+    <div class="grid2">
+      <div>
+        <label for="fArea">飛行場所・飛ばし方</label>
+        <select id="fArea">
+          <option value="tokutei" selected>街なか（DID）・夜間・目視外・人/物件30m未満のいずれか</option>
+          <option value="normal">日中・目視内・DID外・人/物件30m以上確保</option>
+        </select>
+      </div>
+      <div>
+        <label for="fLogMode">現在の記録方法</label>
+        <select id="fLogMode">
+          <option value="app_only">飛行アプリの自動ログのみ（点検記録なし）</option>
+          <option value="three_logs" selected>飛行記録＋日常点検＋20h点検整備の3様式すべて記録</option>
+        </select>
+      </div>
+    </div>
+    <div id="logResult" class="result">【適法】特定飛行に必要な法定3様式（飛行記録・日常点検・点検整備）が揃っています。電波圏外でも提示できるようオフライン保存または紙控えを携行してください。</div>
+  </div>
+
+  <div class="card">
+    <h2>② 2027年1月1日改正 モバイルバッテリー100Wh ＆ ドローン予備電池チェック</h2>
+    <div class="grid2">
+      <div>
+        <label for="cKind">電池の種類</label>
+        <select id="cKind">
+          <option value="mobile" selected>モバイルバッテリー（スマホ等を充電する電源）</option>
+          <option value="spare">ドローン・カメラの取り外し式予備電池（本体同伴）</option>
+        </select>
+      </div>
+      <div>
+        <label for="cMah">定格容量（mAh）</label>
+        <input type="number" id="cMah" value="20000" min="0" max="200000">
+      </div>
+      <div>
+        <label for="cVolt">定格電圧（V）</label>
+        <input type="number" id="cVolt" value="3.7" step="0.1" min="1" max="48">
+      </div>
+      <div>
+        <label for="cQty">機内持込個数</label>
+        <input type="number" id="cQty" value="2" min="1" max="30">
+      </div>
+    </div>
+    <div id="whResult" class="result">【機内持込OK（74.0Wh×2個）】モバイルバッテリー新上限（100Wh以下・2個まで）に適合しています。座席上収納棚は禁止のため手元で保管してください。</div>
+  </div>
+
+  <div class="card">
+    <h2>オフライン完全保存版の統合台帳（飛行日誌3様式＋二輪点検＋A4紙バックアップ印刷）</h2>
+    <p style="margin:0 0 14px 0; font-size:16px;">電波ゼロの峠やDIPSメンテ停止中でもスマホ1台で飛行記録・日常点検・20時間整備・CSV出力・A4緊急紙出力まで完結する単一HTML本番台帳と全設計図は、公式note（1階85%無料公開）で解説しています。</p>
+    <a class="cta-btn" href="https://note.com/sano_aistudio" target="_blank" rel="noopener">公式noteで設計図とオフライン本番台帳を見る</a>
+  </div>
+</div>
+<script>
+function updateFreeChecker() {
+  const area = document.getElementById("fArea").value;
+  const mode = document.getElementById("fLogMode").value;
+  const logEl = document.getElementById("logResult");
+  if (area === "tokutei" && mode === "app_only") {
+    logEl.className = "result ng";
+    logEl.textContent = "【要注意・違反リスク】特定飛行では個人空撮でも法定飛行日誌3様式（飛行記録・日常点検記録・点検整備記録）の携行が義務です。アプリの自動ログだけでは様式2・3が欠落します（航空法10万円以下の罰金対象）。";
+  } else {
+    logEl.className = "result";
+    logEl.textContent = area === "tokutei"
+      ? "【適法】特定飛行に必要な法定3様式が揃っています。電波圏外でも即提示できるようオフライン保存またはA4紙控えを携行してください。"
+      : "【日常備え推奨】特定飛行以外の通常飛行でも、日常点検記録と飛行記録を残しておくと万一のトラブル時に安全運航の証明になります。";
+  }
+
+  const kind = document.getElementById("cKind").value;
+  const mah = Number(document.getElementById("cMah").value) || 0;
+  const volt = Number(document.getElementById("cVolt").value) || 0;
+  const qty = Number(document.getElementById("cQty").value) || 0;
+  const wh = Math.round((mah / 1000.0) * volt * 10) / 10;
+  const whEl = document.getElementById("whResult");
+
+  if (kind === "mobile") {
+    if (wh > 100 || qty > 2) {
+      whEl.className = "result ng";
+      whEl.textContent = "【2027/01/01機内持込NG（" + wh.toFixed(1) + "Wh×" + qty + "個）】2027年1月1日搭乗分からモバイルバッテリーは「1個100Wh以下・1人2個まで」に厳格化されました。";
+    } else {
+      whEl.className = "result";
+      whEl.textContent = "【機内持込OK（" + wh.toFixed(1) + "Wh×" + qty + "個）】2027年1月1日新基準（100Wh以下・2個以内）に適合。預け入れ禁止・座席上収納棚禁止・機内充電禁止を守り手元保管してください。";
+    }
+  } else {
+    if (wh > 160 || (wh > 100 && qty > 2) || (wh <= 100 && qty > 18)) {
+      whEl.className = "result ng";
+      whEl.textContent = "【機内持込NG（" + wh.toFixed(1) + "Wh×" + qty + "個）】予備電池は160Wh超禁止、100〜160Whは2個まで、100Wh以下はANA基準18個まで（電子機器本体の同伴必須）です。";
+    } else {
+      whEl.className = "result";
+      whEl.textContent = "【機内持込OK（" + wh.toFixed(1) + "Wh×" + qty + "個）】ドローン・カメラの取り外し式予備電池は、電子機器本体と同伴かつ端子絶縁・手元保管を条件に機内持ち込み可能です。";
+    }
+  }
+}
+["fArea", "fLogMode", "cKind", "cMah", "cVolt", "cQty"].forEach(function(id) {
+  document.getElementById(id).addEventListener("input", updateFreeChecker);
+});
+updateFreeChecker();
+</script>
+</body>
+</html>
