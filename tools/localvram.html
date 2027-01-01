@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ローカル動画AI・パソコン寿命＆実用時間10秒シミュレーター｜SANO AI-Studio</title>
+  <style>
+    :root {
+      --da-bg-standard: #F8F8FB;
+      --da-surface: #FFFFFF;
+      --da-bg-control: #F1F1F4;
+      --da-border: #CCCCCC;
+      --da-text: #000000;
+      --da-text-on-dark: #FFFFFF;
+      --da-label: #4A4A4D;
+      --da-link: #0017C1;
+      --da-blue-900: #0017C1;
+      --da-blue-50: #E8F1FE;
+      --da-success: #115A36;
+      --da-success-bg: #E6F5EC;
+      --da-amber: #7A3E00;
+      --da-amber-bg: #FFEEE2;
+      --da-error: #B80000;
+      --da-error-bg: #FDEEEE;
+      --da-neutral: #595959;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: clip;
+      background: var(--da-bg-standard);
+      color: var(--da-text);
+      font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", sans-serif;
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 56px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--da-surface);
+      border: 1px solid var(--da-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .status-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid var(--da-border);
+      background: var(--da-bg-control);
+      color: var(--da-text);
+    }
+
+    .badge-safe {
+      background: var(--da-success-bg);
+      color: var(--da-success);
+      border-color: #9BD4B5;
+    }
+
+    .badge-warn {
+      background: var(--da-amber-bg);
+      color: var(--da-amber);
+      border-color: #FFC199;
+    }
+
+    .badge-danger {
+      background: var(--da-error-bg);
+      color: var(--da-error);
+      border-color: #FFBBBB;
+    }
+
+    .hero-card {
+      background: var(--da-surface);
+      border: 1px solid var(--da-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--da-blue-900);
+      background: var(--da-blue-50);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--da-text);
+    }
+
+    .lead-copy {
+      margin: 0;
+      font-size: 18px;
+      color: var(--da-label);
+      max-width: 52rem;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--da-text);
+    }
+
+    .panel {
+      background: var(--da-surface);
+      border: 1px solid var(--da-border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--da-surface);
+      border: 1px solid var(--da-border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .kpi-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--da-label);
+      margin-bottom: 6px;
+    }
+
+    .kpi-num {
+      font-size: clamp(30px, 3.8vw, 42px);
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+
+    .kpi-sub {
+      font-size: 15px;
+      color: var(--da-label);
+    }
+
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--da-text);
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      min-height: 56px;
+      padding: 10px 14px;
+      font-size: 18px;
+      font-family: inherit;
+      color: var(--da-text);
+      background: var(--da-bg-control);
+      border: 2px solid #8E8E93;
+      border-radius: 10px;
+    }
+
+    select:focus, input:focus {
+      outline: 3px solid var(--da-blue-900);
+      outline-offset: 2px;
+      background: var(--da-surface);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button, .btn-link {
+      min-height: 56px;
+      padding: 12px 20px;
+      font-size: 17px;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.08s ease;
+    }
+
+    button:active, .btn-link:active {
+      transform: translateY(3px);
+    }
+
+    .btn-primary {
+      background: var(--da-blue-900);
+      color: var(--da-text-on-dark);
+      border: 2px solid #000060;
+    }
+
+    .btn-success {
+      background: var(--da-success);
+      color: var(--da-text-on-dark);
+      border: 2px solid #032213;
+    }
+
+    .btn-secondary {
+      background: var(--da-surface);
+      color: var(--da-text);
+      border: 2px solid #666666;
+    }
+
+    .btn-danger-outline {
+      background: var(--da-error-bg);
+      color: var(--da-error);
+      border: 2px solid var(--da-error);
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      min-height: 48px;
+      padding: 8px 16px;
+      font-size: 16px;
+      background: var(--da-bg-control);
+      color: var(--da-text);
+      border: 1px solid #8E8E93;
+      border-radius: 10px;
+    }
+
+    .verdict-banner {
+      border: 2px solid var(--da-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .verdict-safe {
+      background: var(--da-success-bg);
+      border-color: var(--da-success);
+    }
+
+    .verdict-warn {
+      background: var(--da-amber-bg);
+      border-color: var(--da-amber);
+    }
+
+    .verdict-danger {
+      background: var(--da-error-bg);
+      border-color: var(--da-error);
+    }
+
+    .verdict-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .cmd-box {
+      background: #14161A;
+      color: #F8F8FB;
+      border-radius: 12px;
+      padding: 16px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 16px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      margin: 10px 0 12px;
+    }
+
+    .chart-box {
+      background: var(--da-bg-standard);
+      border: 1px solid var(--da-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .bar-row {
+      margin-bottom: 14px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 24px;
+      background: #E2E4EA;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.25s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--da-border);
+      padding: 12px;
+      text-align: left;
+      font-size: 16px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--da-bg-control);
+      font-weight: 700;
+    }
+
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .funnel-card {
+      border: 1px solid var(--da-border);
+      border-radius: 14px;
+      padding: 18px;
+      background: var(--da-bg-standard);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 999;
+      background: var(--da-success);
+      color: #FFFFFF;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--da-surface);
+      border: 2px solid var(--da-text);
+      border-radius: 16px;
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .app-shell { padding: 14px 16px 44px; }
+      .grid-2, .kpi-grid, .funnel-grid {
+        grid-template-columns: 1fr;
+      }
+      .btn-row button, .btn-row .btn-link {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body { background: #FFFFFF; font-size: 12pt; }
+      .no-print { display: none !important; }
+      .panel, .hero-card, .kpi-card { break-inside: avoid; border: 1px solid #999999; }
+    }
+  </style>
+</head>
+<body>
+  <div id="saveToast" class="toast" role="status" aria-live="polite">端末に保存完了！</div>
+
+  <div id="resetModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h2 id="resetModalTitle">初期サンプル値へリセットしますか？</h2>
+      <p style="margin:0 0 18px;color:var(--da-label);">端末に保存した診断履歴と入力条件を消去し、ダミー初期状態（山田 太郎／検証用ノートPC）へ戻します。</p>
+      <div class="btn-row">
+        <button type="button" id="confirmResetBtn" class="btn-danger-outline">初期状態へ戻す</button>
+        <button type="button" id="cancelResetBtn" class="btn-secondary">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-shell">
+    <header class="top-bar no-print">
+      <div class="status-group">
+        <span id="offlineBadge" class="badge badge-safe">● オフライン運航中（端末内に安全保持中）</span>
+        <span id="savedTimeBadge" class="badge badge-safe">端末保存済 (未保存・初期見本)</span>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="manualSaveBtn" class="btn-success">端末に手動保存</button>
+        <button type="button" id="openResetBtn" class="btn-danger-outline">過去データを初期化リセット</button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <span class="eyebrow">登録不要・外部送信ゼロ・単一HTML（#localvram）</span>
+      <h1>ローカル動画AI・パソコン寿命＆実用時間10秒シミュレーター</h1>
+      <p class="lead-copy">「VRAM 1.8GBで動く」と話題の128GB級ローカル動画AI（MiniMax-H3 / h3-ncnn-vulkan 等）を手元のパソコンで動かした際の「5秒動画の実完成時間」「CドライブSSD一時書き込み消耗」「海外公開ライセンス制限」を10秒で試算します。</p>
+    </section>
+
+    <section class="panel">
+      <h2>1. 手元のパソコン条件を選択（ワンタップ見本プリセット付）</h2>
+      <div class="preset-bar no-print">
+        <button type="button" class="preset-btn" data-preset="4gb_default">見本①：4GBノートPC（初期設定のまま）</button>
+        <button type="button" class="preset-btn" data-preset="12gb_evac">見本②：RTX 3060 12GB（外付けSSD退避）</button>
+        <button type="button" class="preset-btn" data-preset="16gb_yt">見本③：16GB機でYouTube公開したい場合</button>
+      </div>
+
+      <div class="grid-2 mobile-stack">
+        <div class="field-block">
+          <label for="operatorName">担当者・端末メモ（初期値はダミー見本）</label>
+          <input type="text" id="operatorName" value="山田 太郎（検証用ノートPC-01）" maxlength="60">
+        </div>
+
+        <div class="field-block">
+          <label for="modelPack">動かすローカルAIの重み構成</label>
+          <select id="modelPack">
+            <option value="h3_t2va_128">MiniMax-H3 最小T2VA構成（約128GB / DiT 37.38GiB）</option>
+            <option value="h3_fl2va_131">MiniMax-H3 先頭終端フレーム構成（約131GB）</option>
+            <option value="h3_full_206">MiniMax-H3 全44ファイル構成（206.04GB / 191.89GiB）</option>
+            <option value="light_img_16">軽量ローカル画像・音声AI（16GB以下クラス）</option>
+          </select>
+        </div>
+
+        <div class="field-block">
+          <label for="vramGb">グラボの専用メモリ（VRAM）</label>
+          <select id="vramGb">
+            <option value="4" selected>4GB（RTX 3050 Laptop / GTX 1050 Ti 等）</option>
+            <option value="8">8GB（RTX 4060 / RTX 3070 等）</option>
+            <option value="12">12GB（RTX 3060 12GB 公式ベンチ環境）</option>
+            <option value="16">16GB（RX 9060 XT / RTX 4080 等）</option>
+            <option value="24">24GB以上（RTX 3090 / 4090 等）</option>
+          </select>
+        </div>
+
+        <div class="field-block">
+          <label for="ramGb">パソコン本体のメモリ（RAM）</label>
+          <select id="ramGb">
+            <option value="16">16GB（一般的な仕事用PC）</option>
+            <option value="32" selected>32GB（37.38GiBコアがキャッシュ溢れする境界）</option>
+            <option value="64">64GB以上（OSページキャッシュ保持可能）</option>
+          </select>
+        </div>
+
+        <div class="field-block">
+          <label for="tempTarget">一時保存先（H3_WEIGHT_TMPDIR）の設定</label>
+          <select id="tempTarget">
+            <option value="c_default" selected>未変更（Cドライブ AppData\Local\Temp へ自動書込）</option>
+            <option value="ext_ssd">外付けUSB SSD（Dドライブ等へ環境変数で退避）</option>
+            <option value="ext_hdd">外付け大容量HDD（低速・Cドライブ保護のみ）</option>
+          </select>
+        </div>
+
+        <div class="field-block">
+          <label for="stepMode">生成ステップ数と動画の用途</label>
+          <select id="stepMode">
+            <option value="49_youtube" selected>標準49ステップ（-l 50）× YouTube・SNS全体公開</option>
+            <option value="49_private">標準49ステップ（-l 50）× 自宅内の個人実験のみ</option>
+            <option value="4_private">高速蒸留4ステップ（pi-H3等）× 自宅内の個人実験</option>
+            <option value="4_youtube">高速蒸留4ステップ（pi-H3等）× YouTube・SNS全体公開</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <h2>2. 一次検証データに基づく10秒診断結果（5秒動画・832×480基準）</h2>
+
+      <div id="verdictBanner" class="verdict-banner verdict-danger">
+        <p id="verdictTitle" class="verdict-title">■ 総合判定：赤信号（仕事用PCへのそのまま導入は非推奨）</p>
+        <p id="verdictBody" style="margin:0;"></p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">① 5秒動画1本の推定完成時間</div>
+          <div id="kpiMinutes" class="kpi-num">-- 分</div>
+          <div id="kpiMinutesSub" class="kpi-sub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">② Cドライブ一時書込 ＆ 総読込量</div>
+          <div id="kpiSsdIo" class="kpi-num">-- GiB</div>
+          <div id="kpiSsdIoSub" class="kpi-sub">--</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">③ 海外公開規約 ＆ クラッシュ耐性</div>
+          <div id="kpiLicense" class="kpi-num">--</div>
+          <div id="kpiLicenseSub" class="kpi-sub">--</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div style="font-weight:700;margin-bottom:10px;">5秒動画（124フレーム）完成時間の比較（単位：分 ／ 原点0）</div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>あなたの選択条件での推定時間</span>
+            <span id="barUserLabel">-- 分</span>
+          </div>
+          <div class="bar-track">
+            <div id="barUserFill" class="bar-fill" style="width:50%;background:var(--da-error);"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>参考：RTX 3060 12GB 標準49ステップ（公式40.40秒×49回＋前後処理）</span>
+            <span>約 35.5 分</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:39%;background:var(--da-neutral);"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>参考：定額クラウド動画AI ＋ 手元パソコン編集（分業運用）</span>
+            <span>約 2.0 分（Cドライブ消耗ゼロ）</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:4%;background:var(--da-blue-900);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <h3 style="margin:0 0 6px;font-size:19px;">どうしても検証機で試す場合の「Cドライブ無傷退避コマンド」（PowerShell）</h3>
+        <p style="margin:0 0 6px;font-size:15px;color:var(--da-label);">※C++ソース（src/runtime.cpp 234行目）の仕様に基づき、一時重み書き出し先を外付けドライブ（例：D:\AI_Scratch）へ強制隔離します。</p>
+        <div id="psCommandBox" class="cmd-box"></div>
+        <div class="btn-row no-print">
+          <button type="button" id="copyCmdBtn" class="btn-primary">退避コマンドをコピー</button>
+          <button type="button" id="addLogBtn" class="btn-secondary">現在の診断を比較表へ記録</button>
+          <button type="button" id="exportCsvBtn" class="btn-secondary">Excel用CSV出力（BOM付）</button>
+          <button type="button" id="exportJsonBtn" class="btn-secondary">JSONバックアップ保存</button>
+          <button type="button" id="printBtn" class="btn-secondary">A4診断書を印刷</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. 端末内に保存した診断履歴（パソコン比較表）</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>記録時刻</th>
+              <th>端末メモ</th>
+              <th>スペック・退避設定</th>
+              <th>5秒完成目安</th>
+              <th>Cドライブ一時書込</th>
+              <th>総合判定</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel no-print">
+      <h2>4. 高騰中のパソコンを守りながら動画と業務ツールを量産する3つの選択肢</h2>
+      <div class="funnel-grid">
+        <div class="funnel-card">
+          <div>
+            <span class="badge badge-safe" style="margin-bottom:8px;">① 公式note・実働キット</span>
+            <h3 style="margin:0 0 8px;font-size:19px;">0円ローカルAI工場パック（マガジン③）</h3>
+            <p style="margin:0;font-size:15px;color:var(--da-label);">Cドライブ保護ガバナー・2台PC注文票ブリッジ・排他制御など実機検品済ツールを収録（買い切り・個別1on1サポート対象外）。</p>
+          </div>
+          <a class="btn-link btn-primary" href="https://note.com/sano_aistudio/m/m5b1c92ba5c41" target="_blank" rel="noopener noreferrer">公式noteマガジンを見る</a>
+        </div>
+
+        <div class="funnel-card">
+          <div>
+            <span class="badge" style="margin-bottom:8px;">② Amazon Kindle 体系解説</span>
+            <h3 style="margin:0 0 8px;font-size:19px;">古い2台目パソコン分業術（第3巻）</h3>
+            <p style="margin:0;font-size:15px;color:var(--da-label);">メインPCを重たい処理で固まらせず、余っている古いPCを安全な裏方2号機に変える設計図（Kindle Unlimited 0円対応）。</p>
+          </div>
+          <a class="btn-link btn-secondary" href="https://www.amazon.co.jp/dp/B0HS4MT2T4" target="_blank" rel="noopener noreferrer">Amazon Kindleで読む</a>
+        </div>
+
+        <div class="funnel-card">
+          <div>
+            <span class="badge" style="margin-bottom:8px;">③ 法人・個人事業主スポット構築</span>
+            <h3 style="margin:0 0 8px;font-size:19px;">オフライン単一HTML＆安全AI分業設計</h3>
+            <p style="margin:0;font-size:15px;color:var(--da-label);">社内情報を外部に出さない単一HTML業務ツールや、社内PCを壊さないAI運用ルール設計を単発スポットで構築します。</p>
+          </div>
+          <a class="btn-link btn-secondary" href="https://www.lancers.jp/menu/detail/1358086" target="_blank" rel="noopener noreferrer">スポット相談窓口を見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "sano_localvram_sim_v1";
+      var DB_NAME = "SanoLocalVramSimDB";
+      var STORE_NAME = "snapshots";
+
+      var DEFAULT_STATE = {
+        operatorName: "山田 太郎（検証用ノートPC-01）",
+        modelPack: "h3_t2va_128",
+        vramGb: "4",
+        ramGb: "32",
+        tempTarget: "c_default",
+        stepMode: "49_youtube",
+        savedAtHms: "",
+        history: [
+          {
+            time: "初期見本",
+            memo: "山田 太郎（検証用ノートPC-01）",
+            spec: "VRAM 4GB / RAM 32GB / Cドライブ初期設定",
+            minutes: "約 89.0 分",
+            cWrite: "約 38.0 GiB 書込",
+            verdict: "赤信号（非推奨）"
+          }
+        ]
+      };
+
+      var state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+      function byId(id) { return document.getElementById(id); }
+
+      function showToast(msg) {
+        var t = byId("saveToast");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        if (window.__sanoToastTimer) clearTimeout(window.__sanoToastTimer);
+        window.__sanoToastTimer = setTimeout(function () {
+          t.classList.remove("show");
+        }, 2100);
+      }
+
+      function formatHms(d) {
+        var hh = String(d.getHours()).padStart(2, "0");
+        var mm = String(d.getMinutes()).padStart(2, "0");
+        var ss = String(d.getSeconds()).padStart(2, "0");
+        return hh + ":" + mm + ":" + ss;
+      }
+
+      function updateOnlineBadge() {
+        var b = byId("offlineBadge");
+        if (!b) return;
+        if (navigator.onLine) {
+          b.textContent = "● オフライン動作対応（現在オンライン・外部送信ゼロ）";
+        } else {
+          b.textContent = "● オフライン運航中（端末内に安全保持中）";
+        }
+      }
+
+      function saveToIndexedDb(payload) {
+        try {
+          if (!window.indexedDB) return;
+          var req = window.indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function (ev) {
+            var db = ev.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = function (ev) {
+            try {
+              var db = ev.target.result;
+              var tx = db.transaction([STORE_NAME], "readwrite");
+              tx.objectStore(STORE_NAME).put({ id: "latest", data: payload });
+            } catch (e) {}
+          };
+        } catch (e) {}
+      }
+
+      function persistState(manual) {
+        var now = formatHms(new Date());
+        state.savedAtHms = now;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        saveToIndexedDb(state);
+        byId("savedTimeBadge").textContent = "端末保存済 (" + now + ")";
+        if (manual) showToast("端末に保存完了！");
+      }
+
+      function loadSavedState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.operatorName = String(parsed.operatorName || DEFAULT_STATE.operatorName);
+            state.modelPack = String(parsed.modelPack || DEFAULT_STATE.modelPack);
+            state.vramGb = String(parsed.vramGb || DEFAULT_STATE.vramGb);
+            state.ramGb = String(parsed.ramGb || DEFAULT_STATE.ramGb);
+            state.tempTarget = String(parsed.tempTarget || DEFAULT_STATE.tempTarget);
+            state.stepMode = String(parsed.stepMode || DEFAULT_STATE.stepMode);
+            state.savedAtHms = String(parsed.savedAtHms || "");
+            if (Array.isArray(parsed.history) && parsed.history.length > 0) {
+              state.history = parsed.history.slice(0, 30);
+            }
+          }
+        } catch (e) {}
+      }
+
+      function computeDiagnosis() {
+        var pack = state.modelPack;
+        var vram = parseInt(state.vramGb, 10) || 4;
+        var ram = parseInt(state.ramGb, 10) || 32;
+        var tempTarget = state.tempTarget;
+        var stepParts = state.stepMode.split("_");
+        var steps = parseInt(stepParts[0], 10) || 49;
+        var isGlobalYoutube = stepParts[1] === "youtube";
+        var isH3 = pack !== "light_img_16";
+
+        var stepSecBase = 40.40;
+        if (!isH3) {
+          stepSecBase = 1.8;
+        } else if (vram <= 4) {
+          stepSecBase = 98.0;
+        } else if (vram <= 8) {
+          stepSecBase = 58.0;
+        } else if (vram <= 12) {
+          stepSecBase = 40.40;
+        } else if (vram <= 16) {
+          stepSecBase = 16.52;
+        } else {
+          stepSecBase = 11.5;
+        }
+
+        if (isH3 && ram >= 64) {
+          stepSecBase = stepSecBase * 0.72;
+        } else if (isH3 && ram <= 16) {
+          stepSecBase = stepSecBase * 1.25;
+        }
+
+        if (tempTarget === "ext_hdd" && isH3 && ram < 64) {
+          stepSecBase = stepSecBase * 2.8;
+        }
+
+        var overheadSec = isH3 ? (vram <= 4 ? 540 : 160) : 12;
+        var totalMin = Math.round(((stepSecBase * steps + overheadSec) / 60.0) * 10) / 10;
+
+        var rawTempWriteGib = 0;
+        if (isH3) {
+          if (vram >= 24 && ram >= 64) {
+            rawTempWriteGib = 6.5;
+          } else if (pack === "h3_full_206") {
+            rawTempWriteGib = 54.0;
+          } else {
+            rawTempWriteGib = 38.0;
+          }
+        } else {
+          rawTempWriteGib = vram <= 4 ? 4.0 : 0.5;
+        }
+
+        var cDriveWriteGib = tempTarget === "c_default" ? rawTempWriteGib : 0.0;
+        var cumulativeReadGb = isH3
+          ? (ram >= 64 ? 92 : Math.round(37.38 * steps + 54.4))
+          : Math.round(8 * (steps / 20));
+
+        var level = "safe";
+        var reasons = [];
+
+        if (isH3 && isGlobalYoutube) {
+          level = "danger";
+          reasons.push("MiniMax H3規約（第I条5項・第V条4項）により米国・EU・英国・韓国での生成動画表示が禁止されており、全世界公開のYouTubeやXには不適です");
+        }
+        if (cDriveWriteGib >= 15.0) {
+          level = "danger";
+          reasons.push("初期設定のままではCドライブの一時フォルダ（AppData\\Local\\Temp）へ毎回約" + cDriveWriteGib.toFixed(1) + "GiBのパック重みが書き込まれ、高騰中の内蔵SSD寿命を削ります");
+        }
+        if (isH3 && vram <= 4) {
+          if (level !== "danger") level = "warn";
+          reasons.push("VRAM 4GB機ではWindowsの2秒TDR制限（VK_ERROR_DEVICE_LOST -4）による強制終了リスクが高く、5秒動画に約" + totalMin + "分かかります");
+        }
+        if (tempTarget === "ext_hdd" && isH3) {
+          if (level === "safe") level = "warn";
+          reasons.push("外付けHDDへの退避はCドライブ保護には有効ですが、毎ステップ数十GiBの再読込がボトルネックとなり極端に遅くなります");
+        }
+        if (reasons.length === 0) {
+          reasons.push("Cドライブへの一時書き込みが隔離されており、利用範囲もライセンス制限内に収まっています");
+        }
+
+        return {
+          isH3: isH3,
+          isGlobalYoutube: isGlobalYoutube,
+          steps: steps,
+          vram: vram,
+          ram: ram,
+          totalMin: totalMin,
+          cDriveWriteGib: cDriveWriteGib,
+          rawTempWriteGib: rawTempWriteGib,
+          cumulativeReadGb: cumulativeReadGb,
+          level: level,
+          reasons: reasons
+        };
+      }
+
+      function renderHistory() {
+        var tbody = byId("historyTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+        state.history.forEach(function (row) {
+          var tr = document.createElement("tr");
+          [row.time, row.memo, row.spec, row.minutes, row.cWrite, row.verdict].forEach(function (val) {
+            var td = document.createElement("td");
+            td.textContent = String(val || "");
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderAll() {
+        byId("operatorName").value = state.operatorName;
+        byId("modelPack").value = state.modelPack;
+        byId("vramGb").value = state.vramGb;
+        byId("ramGb").value = state.ramGb;
+        byId("tempTarget").value = state.tempTarget;
+        byId("stepMode").value = state.stepMode;
+        if (state.savedAtHms) {
+          byId("savedTimeBadge").textContent = "端末保存済 (" + state.savedAtHms + ")";
+        } else {
+          byId("savedTimeBadge").textContent = "端末保存済 (未保存・初期見本)";
+        }
+
+        var d = computeDiagnosis();
+        byId("kpiMinutes").textContent = "約 " + d.totalMin.toFixed(1) + " 分";
+        byId("kpiMinutesSub").textContent = d.steps === 49
+          ? "全49ステップ＋45.41GiB文字解析・VAE復号込"
+          : "4ステップ高速LoRA下書き（短文時は画質低下注意）";
+
+        if (d.cDriveWriteGib > 0) {
+          byId("kpiSsdIo").textContent = d.cDriveWriteGib.toFixed(1) + " GiB 消耗";
+          byId("kpiSsdIo").style.color = "var(--da-error)";
+        } else {
+          byId("kpiSsdIo").textContent = "0.0 GiB（保護済）";
+          byId("kpiSsdIo").style.color = "var(--da-success)";
+        }
+        var readLabel = d.cumulativeReadGb >= 1000
+          ? "約 " + (d.cumulativeReadGb / 1000).toFixed(2) + " TB"
+          : "約 " + d.cumulativeReadGb + " GB";
+        byId("kpiSsdIoSub").textContent = "1本あたりSSD累積読込：" + readLabel;
+
+        if (!d.isH3) {
+          byId("kpiLicense").textContent = "● 公開OK";
+          byId("kpiLicense").style.color = "var(--da-success)";
+          byId("kpiLicenseSub").textContent = "地域表示制限なし（TDR負荷も軽微）";
+        } else if (d.isGlobalYoutube) {
+          byId("kpiLicense").textContent = "× 海外公開NG";
+          byId("kpiLicense").style.color = "var(--da-error)";
+          byId("kpiLicenseSub").textContent = "米国・EU・英国・韓国での表示禁止規約に抵触";
+        } else {
+          byId("kpiLicense").textContent = "▲ 個人検証のみ";
+          byId("kpiLicense").style.color = "var(--da-amber)";
+          byId("kpiLicenseSub").textContent = d.vram <= 4
+            ? "Windows 2秒TDRリセット（エラー -4）警戒"
+            : "全世界SNSへの生成動画公開は不可";
+        }
+
+        var banner = byId("verdictBanner");
+        var vTitle = byId("verdictTitle");
+        var vBody = byId("verdictBody");
+        banner.className = "verdict-banner";
+        if (d.level === "danger") {
+          banner.classList.add("verdict-danger");
+          vTitle.textContent = "× 総合判定：赤信号（仕事用パソコンへの導入ストップ）";
+        } else if (d.level === "warn") {
+          banner.classList.add("verdict-warn");
+          vTitle.textContent = "▲ 総合判定：黄信号（退避設定済・個人検証のみ限定）";
+        } else {
+          banner.classList.add("verdict-safe");
+          vTitle.textContent = "● 総合判定：緑信号（Cドライブ保護＆規約範囲内）";
+        }
+        vBody.textContent = d.reasons.join(" ／ ") + "。";
+
+        var pct = Math.min(100, Math.max(4, Math.round((d.totalMin / 90.0) * 100)));
+        var barFill = byId("barUserFill");
+        barFill.style.width = pct + "%";
+        barFill.style.background = d.level === "danger"
+          ? "var(--da-error)"
+          : (d.level === "warn" ? "var(--da-amber)" : "var(--da-success)");
+        byId("barUserLabel").textContent = "約 " + d.totalMin.toFixed(1) + " 分";
+
+        var psCmd = [
+          "# CドライブのTemp寿命を守る一時退避起動コマンド（外付けDドライブの例）",
+          "New-Item -ItemType Directory -Force -Path \"D:\\AI_Scratch\\h3_tmp\", \"D:\\AI_Scratch\\os_tmp\" | Out-Null",
+          "$env:H3_WEIGHT_TMPDIR = \"D:\\AI_Scratch\\h3_tmp\"",
+          "$env:TEMP = \"D:\\AI_Scratch\\os_tmp\"",
+          "$env:TMP  = \"D:\\AI_Scratch\\os_tmp\"",
+          "# 実行終了後に一時パック重みを清掃： Remove-Item -Recurse -Force \"D:\\AI_Scratch\\h3_tmp\\*\""
+        ].join("\n");
+        byId("psCommandBox").textContent = psCmd;
+
+        renderHistory();
+      }
+
+      function syncInputs() {
+        state.operatorName = byId("operatorName").value.trim() || DEFAULT_STATE.operatorName;
+        state.modelPack = byId("modelPack").value;
+        state.vramGb = byId("vramGb").value;
+        state.ramGb = byId("ramGb").value;
+        state.tempTarget = byId("tempTarget").value;
+        state.stepMode = byId("stepMode").value;
+        renderAll();
+      }
+
+      function copyCommand() {
+        var txt = byId("psCommandBox").textContent || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast("退避コマンドをコピーしました！");
+          }).catch(function () {
+            fallbackCopy(txt);
+          });
+        } else {
+          fallbackCopy(txt);
+        }
+      }
+
+      function fallbackCopy(txt) {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast("退避コマンドをコピーしました！");
+      }
+
+      function escapeCsvCell(v) {
+        var s = String(v == null ? "" : v);
+        if (/[",\r\n]/.test(s)) {
+          return "\"" + s.replace(/"/g, "\"\"") + "\"";
+        }
+        return s;
+      }
+
+      function downloadBlob(filename, mime, content) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      ["operatorName", "modelPack", "vramGb", "ramGb", "tempTarget", "stepMode"].forEach(function (id) {
+        var el = byId(id);
+        el.addEventListener("change", function () {
+          syncInputs();
+          persistState(false);
+        });
+        if (id === "operatorName") {
+          el.addEventListener("input", function () {
+            state.operatorName = el.value;
+          });
+        }
+      });
+
+      document.querySelectorAll(".preset-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var p = btn.getAttribute("data-preset");
+          if (p === "4gb_default") {
+            state.modelPack = "h3_t2va_128";
+            state.vramGb = "4";
+            state.ramGb = "32";
+            state.tempTarget = "c_default";
+            state.stepMode = "49_youtube";
+          } else if (p === "12gb_evac") {
+            state.modelPack = "h3_t2va_128";
+            state.vramGb = "12";
+            state.ramGb = "32";
+            state.tempTarget = "ext_ssd";
+            state.stepMode = "49_private";
+          } else if (p === "16gb_yt") {
+            state.modelPack = "h3_t2va_128";
+            state.vramGb = "16";
+            state.ramGb = "64";
+            state.tempTarget = "ext_ssd";
+            state.stepMode = "49_youtube";
+          }
+          renderAll();
+          persistState(false);
+          showToast("見本プリセットを反映しました");
+        });
+      });
+
+      byId("manualSaveBtn").addEventListener("click", function () {
+        syncInputs();
+        persistState(true);
+      });
+
+      byId("copyCmdBtn").addEventListener("click", copyCommand);
+
+      byId("addLogBtn").addEventListener("click", function () {
+        syncInputs();
+        var d = computeDiagnosis();
+        var tempLabel = state.tempTarget === "c_default" ? "Cドライブ初期設定" : (state.tempTarget === "ext_ssd" ? "外付けSSD退避" : "外付けHDD退避");
+        var vLabel = d.level === "danger" ? "赤信号（非推奨）" : (d.level === "warn" ? "黄信号（個人検証限定）" : "緑信号（保護済）");
+        state.history.unshift({
+          time: formatHms(new Date()),
+          memo: state.operatorName,
+          spec: "VRAM " + state.vramGb + "GB / RAM " + state.ramGb + "GB / " + tempLabel,
+          minutes: "約 " + d.totalMin.toFixed(1) + " 分",
+          cWrite: d.cDriveWriteGib > 0 ? ("約 " + d.cDriveWriteGib.toFixed(1) + " GiB 書込") : "0.0 GiB（退避済）",
+          verdict: vLabel
+        });
+        state.history = state.history.slice(0, 30);
+        renderHistory();
+        persistState(true);
+      });
+
+      byId("exportCsvBtn").addEventListener("click", function () {
+        var header = ["記録時刻", "端末メモ", "スペック・退避設定", "5秒完成目安", "Cドライブ一時書込", "総合判定"];
+        var lines = [header.map(escapeCsvCell).join(",")];
+        state.history.forEach(function (r) {
+          lines.push([r.time, r.memo, r.spec, r.minutes, r.cWrite, r.verdict].map(escapeCsvCell).join(","));
+        });
+        var bomCsv = "\uFEFF" + lines.join("\r\n");
+        downloadBlob("local_video_ai_ssd_diagnosis.csv", "text/csv;charset=utf-8", bomCsv);
+        showToast("Excel用CSV（BOM付）を出力しました！");
+      });
+
+      byId("exportJsonBtn").addEventListener("click", function () {
+        downloadBlob("local_video_ai_ssd_backup.json", "application/json;charset=utf-8", JSON.stringify(state, null, 2));
+        showToast("JSONバックアップを保存しました！");
+      });
+
+      byId("printBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      byId("openResetBtn").addEventListener("click", function () {
+        byId("resetModal").classList.add("open");
+      });
+
+      byId("cancelResetBtn").addEventListener("click", function () {
+        byId("resetModal").classList.remove("open");
+      });
+
+      byId("confirmResetBtn").addEventListener("click", function () {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        byId("resetModal").classList.remove("open");
+        renderAll();
+        showToast("初期サンプル状態へリセットしました");
+      });
+
+      window.addEventListener("online", updateOnlineBadge);
+      window.addEventListener("offline", updateOnlineBadge);
+
+      loadSavedState();
+      updateOnlineBadge();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

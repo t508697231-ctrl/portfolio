@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>登録不要・通信0バイト｜10秒ミニ業務＆現場チェッカー4選（SANO AI-Studio 無料体験版）</title>
+<title>登録不要・通信0バイト｜10秒ミニ業務＆現場・PC防衛チェッカー5選（SANO AI-Studio 無料体験版）</title>
 <style>
   :root {
     --da-bg-standard: #F8F8FB;
@@ -141,10 +141,33 @@
   }
   nav.tool-tabs {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
     gap: 12px;
     margin: 24px 0;
   }
+  .cmd-box-dark {
+    background: #14161A;
+    color: #F8F8FB;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 15px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    margin: 10px 0 12px;
+  }
+  .bar-wrap {
+    background: var(--da-bg-standard);
+    border: 1px solid var(--da-border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .bar-item { margin-bottom: 12px; }
+  .bar-item:last-child { margin-bottom: 0; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .bar-track { width: 100%; height: 22px; background: #E2E4EA; border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; transition: width 0.22s ease; }
   .aiv7-ctrl-group { margin-bottom: 18px; }
   .aiv7-ctrl-label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 18px; }
   .aiv7-btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -390,7 +413,7 @@
         <button type="button" class="btn btn-reset" id="btnResetAll">過去データを初期化リセット</button>
       </div>
     </div>
-    <h1 class="main-title">10秒で判定｜通信ゼロ・単一HTMLミニ体験ツール4選</h1>
+    <h1 class="main-title">10秒で判定｜通信ゼロ・単一HTMLミニ体験ツール5選</h1>
     <p class="lead-copy">ログイン不要・月額0円。入力した数値やCSVファイルは外部サーバーへ1バイトも送信されず、お手元の画面の中だけで瞬時に計算されます（初期値はすべて架空の見本データです）。</p>
   </div>
 </header>
@@ -412,6 +435,10 @@
     <button type="button" class="tab-btn" data-tab="aivideo7">
       ④ AI動画7社 実質本数10秒電卓
       <span class="tab-sub">撮り直し込み単価＆Sora終了診断</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="localvram">
+      ⑤ ローカル動画AI 寿命＆時間診断
+      <span class="tab-sub">1.8GB神話と高騰SSD消耗を試算</span>
     </button>
   </nav>
 
@@ -630,6 +657,104 @@
       </div>
 
       <div id="aiv7ListArea"></div>
+    </div>
+  </section>
+
+  <!-- Panel 5: Local Video AI & High-Price SSD Lifespan Simulator (#localvram) -->
+  <section id="panel-localvram" class="panel" aria-label="ローカル動画AI・パソコン寿命＆実用時間10秒シミュレーター">
+    <div class="card">
+      <h2 style="margin-top:0;">⑤ ローカル動画AI「VRAM 1.8GB神話」パソコン寿命＆実用時間10秒シミュレーター</h2>
+      <p style="margin-top:0;color:var(--da-label);">128GB〜206GB級のローカル動画AI（MiniMax-H3 / h3-ncnn-vulkan 等）を手元のPCで動かした際の「5秒動画の実完成時間」「Cドライブ一時書込によるSSD摩耗」「海外公開規約（欧米・韓国表示禁止）」を10秒で診断します。</p>
+      <div class="form-grid">
+        <div>
+          <label class="field-label" for="lvVram">グラボの専用メモリ（VRAM）</label>
+          <select id="lvVram" class="input-ctrl">
+            <option value="4" selected>4GB（仕事用ノート / RTX 3050 Laptop 等）</option>
+            <option value="8">8GB（RTX 4060 / RTX 3070 等）</option>
+            <option value="12">12GB（RTX 3060 12GB 公式ベンチ環境）</option>
+            <option value="16">16GB（RX 9060 XT / RTX 4080 等）</option>
+            <option value="24">24GB以上（RTX 3090 / 4090 等）</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="lvRam">パソコン本体のメモリ（RAM）</label>
+          <select id="lvRam" class="input-ctrl">
+            <option value="16">16GB（一般的な仕事用PC）</option>
+            <option value="32" selected>32GB（37.38GiBコアがキャッシュ溢れする境界）</option>
+            <option value="64">64GB以上（OSページキャッシュ保持可能）</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="lvTemp">一時保存先（H3_WEIGHT_TMPDIR）の設定</label>
+          <select id="lvTemp" class="input-ctrl">
+            <option value="c_default" selected>未変更（Cドライブ AppData\Local\Temp へ自動書込）</option>
+            <option value="ext_ssd">外付けUSB SSD（Dドライブ等へ環境変数で退避）</option>
+            <option value="ext_hdd">外付け大容量HDD（低速・Cドライブ保護のみ）</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="lvScope">生成ステップ数と動画の公開先</label>
+          <select id="lvScope" class="input-ctrl">
+            <option value="49_youtube" selected>標準49ステップ（-l 50）× YouTube・X全世界公開</option>
+            <option value="49_private">標準49ステップ（-l 50）× 自宅内の個人検証のみ</option>
+            <option value="4_private">高速蒸留4ステップ（pi-H3等）× 自宅内の個人検証</option>
+            <option value="4_youtube">高速蒸留4ステップ（pi-H3等）× YouTube・X全世界公開</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="margin-top:20px;">
+        <div class="kpi-box">
+          <div class="kpi-label">5秒動画1本の推定完成時間</div>
+          <div class="kpi-num" id="lvMinNum">約 89.0 分</div>
+          <div id="lvMinSub" style="font-size:14px;color:var(--da-label);margin-top:4px;">全49工程＋45.4GiB文字解析・復号込</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Cドライブ一時書込（SSD消耗）</div>
+          <div class="kpi-num" id="lvWriteNum" style="color:var(--da-error);">38.0 GiB</div>
+          <div id="lvReadSub" style="font-size:14px;color:var(--da-label);margin-top:4px;">1本あたり累積読込：約 1.89 TB</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">海外公開規約 ＆ Windows 2秒TDR</div>
+          <div class="kpi-num" id="lvLicNum" style="font-size:28px;color:var(--da-error);">× 海外公開NG</div>
+          <div id="lvLicSub" style="font-size:14px;color:var(--da-label);margin-top:4px;">米国・EU・英国・韓国での表示禁止規約</div>
+        </div>
+      </div>
+
+      <div class="bar-wrap">
+        <div style="font-weight:700;margin-bottom:10px;font-size:16px;">5秒動画（124フレーム）完成時間の比例比較（単位：分 ／ 原点0）</div>
+        <div class="bar-item">
+          <div class="bar-head"><span>あなたの選択条件での推定完成時間</span><span id="lvBarUserTxt">約 89.0 分</span></div>
+          <div class="bar-track"><div id="lvBarUserFill" class="bar-fill" style="width:98%;background:var(--da-error);"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>参考：RTX 3060 12GB 標準49工程（公式1工程40.4秒×49回＋前後処理）</span><span>約 35.5 分</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:39%;background:#595959;"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>推奨：定額クラウド動画AI ＋ 手元PC軽量編集（2台分業）</span><span>約 2.0 分（Cドライブ摩耗ゼロ）</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:4%;background:var(--da-blue-900);"></div></div>
+        </div>
+      </div>
+
+      <div id="lvVerdict" class="verdict-banner err">
+        <p class="verdict-title" id="lvVerdictTitle">× 判定：仕事用パソコンへのそのまま導入はストップ</p>
+        <p id="lvVerdictBody" style="margin:0;">初期設定のまま動かすと内蔵CドライブのTempへ約38〜54GiBの一時書込が発生し、高騰中のSSD寿命を削ります。またMiniMax H3規約により欧米・韓国での生成動画表示が禁止されています。</p>
+      </div>
+
+      <div style="margin-top:18px;">
+        <div style="font-weight:700;font-size:17px;">検証機で試す場合の「Cドライブ無傷退避コマンド」（PowerShell）</div>
+        <div id="lvPsCmd" class="cmd-box-dark">New-Item -ItemType Directory -Force -Path "D:\AI_Scratch\h3_tmp", "D:\AI_Scratch\os_tmp" | Out-Null
+$env:H3_WEIGHT_TMPDIR = "D:\AI_Scratch\h3_tmp"
+$env:TEMP = "D:\AI_Scratch\os_tmp"
+$env:TMP = "D:\AI_Scratch\os_tmp"</div>
+        <div class="link-row no-print">
+          <button type="button" class="btn btn-primary" id="btnCopyLvCmd">退避コマンドを1タップコピー</button>
+          <a class="action-link secondary" href="localvram.html">詳細履歴・CSV出力つき単体版を開く</a>
+          <a class="action-link secondary" href="https://note.com/sano_aistudio/m/m5b1c92ba5c41" target="_blank" rel="noopener noreferrer">0円ローカルAI工場パック（マガジン③）</a>
+          <a class="action-link secondary" href="https://www.amazon.co.jp/dp/B0HS4MT2T4" target="_blank" rel="noopener noreferrer">Kindle第3巻（古い2台目PC分業術）</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -861,6 +986,115 @@
     document.getElementById(id).addEventListener("change", calcWinter15W);
   });
 
+  function calcLocalVram() {
+    var vram = parseInt(document.getElementById("lvVram").value, 10) || 4;
+    var ram = parseInt(document.getElementById("lvRam").value, 10) || 32;
+    var tempTarget = document.getElementById("lvTemp").value;
+    var parts = document.getElementById("lvScope").value.split("_");
+    var steps = parseInt(parts[0], 10) || 49;
+    var isGlobal = parts[1] === "youtube";
+
+    var stepSec = 40.4;
+    if (vram <= 4) stepSec = 98.0;
+    else if (vram <= 8) stepSec = 58.0;
+    else if (vram <= 12) stepSec = 40.4;
+    else if (vram <= 16) stepSec = 16.52;
+    else stepSec = 11.5;
+
+    if (ram >= 64) stepSec *= 0.72;
+    else if (ram <= 16) stepSec *= 1.25;
+    if (tempTarget === "ext_hdd" && ram < 64) stepSec *= 2.8;
+
+    var overhead = vram <= 4 ? 540 : 160;
+    var totalMin = Math.round(((stepSec * steps + overhead) / 60.0) * 10) / 10;
+    var rawWrite = (vram >= 24 && ram >= 64) ? 6.5 : 38.0;
+    var cWrite = tempTarget === "c_default" ? rawWrite : 0.0;
+    var cumReadGb = ram >= 64 ? 92 : Math.round(37.38 * steps + 54.4);
+
+    document.getElementById("lvMinNum").textContent = "約 " + totalMin.toFixed(1) + " 分";
+    document.getElementById("lvMinSub").textContent = steps === 49
+      ? "全49工程＋45.41GiB文字解析・VAE復号込"
+      : "4ステップ高速蒸留下書き（短文時は画質低下注意）";
+
+    var wn = document.getElementById("lvWriteNum");
+    if (cWrite > 0) {
+      wn.textContent = cWrite.toFixed(1) + " GiB 消耗";
+      wn.style.color = "var(--da-error)";
+    } else {
+      wn.textContent = "0.0 GiB（保護済）";
+      wn.style.color = "var(--da-success)";
+    }
+    document.getElementById("lvReadSub").textContent = "1本あたり累積読込：" + (cumReadGb >= 1000 ? ("約 " + (cumReadGb / 1000).toFixed(2) + " TB") : ("約 " + cumReadGb + " GB"));
+
+    var ln = document.getElementById("lvLicNum");
+    var ls = document.getElementById("lvLicSub");
+    if (isGlobal) {
+      ln.textContent = "× 海外公開NG";
+      ln.style.color = "var(--da-error)";
+      ls.textContent = "米国・EU・英国・韓国での表示禁止規約に抵触";
+    } else {
+      ln.textContent = "▲ 個人検証のみ";
+      ln.style.color = "var(--da-warn)";
+      ls.textContent = vram <= 4 ? "Windows 2秒TDR強制リセット（エラー -4）警戒" : "全世界SNSへの生成動画公開は不可";
+    }
+
+    var reasons = [];
+    var lv = "ok";
+    if (isGlobal) {
+      lv = "err";
+      reasons.push("MiniMax H3規約（第I条5項・第V条4項）により米国・EU・英国・韓国での生成動画表示が禁止されており、全世界公開のYouTubeやXには使えません。");
+    }
+    if (cWrite >= 15.0) {
+      lv = "err";
+      reasons.push("初期設定のままではCドライブの一時フォルダ（AppData\Local\Temp）へ毎回約" + cWrite.toFixed(1) + "GiB書き込まれ、値上がり中の内蔵SSD寿命を削ります。");
+    }
+    if (vram <= 4) {
+      if (lv !== "err") lv = "warn";
+      reasons.push("VRAM 4GB機ではWindowsの2秒TDR制限（VK_ERROR_DEVICE_LOST -4）で落ちやすく、5秒動画に約" + totalMin.toFixed(1) + "分かかります。");
+    }
+    if (tempTarget === "ext_hdd" && lv === "ok") {
+      lv = "warn";
+      reasons.push("外付けHDD退避でCドライブは守れますが、毎工程の再読込で極端に時間がかかります。");
+    }
+    if (reasons.length === 0) {
+      reasons.push("Cドライブへの一時書込が外付けSSDへ隔離され、自宅内の個人検証範囲に収まっています。公開動画は定額クラウドAIと分業してください。");
+    }
+
+    var vb = document.getElementById("lvVerdict");
+    var vt = document.getElementById("lvVerdictTitle");
+    var vbody = document.getElementById("lvVerdictBody");
+    vb.className = "verdict-banner" + (lv === "err" ? " err" : (lv === "warn" ? " warn" : ""));
+    vt.textContent = lv === "err"
+      ? "× 判定：仕事用パソコンへのそのまま導入はストップ"
+      : (lv === "warn" ? "▲ 判定：要注意（退避設定済・個人ローカル検証のみ限定）" : "● 判定：Cドライブ保護＆個人検証の範囲内");
+    vbody.textContent = reasons.join(" ");
+
+    var pct = Math.min(100, Math.max(4, Math.round((totalMin / 90.0) * 100)));
+    var bf = document.getElementById("lvBarUserFill");
+    bf.style.width = pct + "%";
+    bf.style.background = lv === "err" ? "var(--da-error)" : (lv === "warn" ? "var(--da-warn)" : "var(--da-success)");
+    document.getElementById("lvBarUserTxt").textContent = "約 " + totalMin.toFixed(1) + " 分";
+  }
+
+  ["lvVram", "lvRam", "lvTemp", "lvScope"].forEach(function(id) {
+    document.getElementById(id).addEventListener("change", calcLocalVram);
+  });
+
+  document.getElementById("btnCopyLvCmd").addEventListener("click", function() {
+    var txt = document.getElementById("lvPsCmd").textContent || "";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){ showToast("退避コマンドをコピーしました！"); });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast("退避コマンドをコピーしました！");
+    }
+  });
+
   function showToast(msg) {
     var t = document.getElementById("saveToast");
     t.textContent = msg;
@@ -1036,7 +1270,11 @@
       phoneW: document.getElementById("phoneW").value,
       aiv7Budget: aiv7State.budget,
       aiv7Clip: aiv7State.clip,
-      aiv7Retake: aiv7State.retake
+      aiv7Retake: aiv7State.retake,
+      lvVram: document.getElementById("lvVram").value,
+      lvRam: document.getElementById("lvRam").value,
+      lvTemp: document.getElementById("lvTemp").value,
+      lvScope: document.getElementById("lvScope").value
     };
   }
 
@@ -1075,11 +1313,16 @@
     document.getElementById("gloveW").value = "24";
     document.getElementById("phoneW").value = "18";
     document.getElementById("saveTimeBadge").textContent = "端末保存済 (リセット済)";
+    document.getElementById("lvVram").value = "4";
+    document.getElementById("lvRam").value = "32";
+    document.getElementById("lvTemp").value = "c_default";
+    document.getElementById("lvScope").value = "49_youtube";
     aiv7State = { budget: "entry", clip: "short", retake: 3 };
     calcPc0Yen();
     runDemo500();
     calcWinter15W();
     renderAivideo7();
+    calcLocalVram();
     showToast("初期見本データへリセットしました");
   });
 
@@ -1087,7 +1330,7 @@
     var raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       var s = JSON.parse(raw);
-      ["pcCount","monType","boxSpec","wipeOpt","bikeMargin","gripW","gloveW","phoneW"].forEach(function(k){
+      ["pcCount","monType","boxSpec","wipeOpt","bikeMargin","gripW","gloveW","phoneW","lvVram","lvRam","lvTemp","lvScope"].forEach(function(k){
         if (s[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = s[k];
       });
       if (s.aiv7Budget) aiv7State.budget = s.aiv7Budget;
@@ -1099,7 +1342,7 @@
 
   function applyHashRoute() {
     var h = (location.hash || "").replace("#", "");
-    if (h === "pc0yen" || h === "csv3sec" || h === "winter15w" || h === "aivideo7") {
+    if (h === "pc0yen" || h === "csv3sec" || h === "winter15w" || h === "aivideo7" || h === "localvram") {
       switchTab(h);
     }
   }
@@ -1109,6 +1352,7 @@
   runDemo500();
   calcWinter15W();
   renderAivideo7();
+  calcLocalVram();
 })();
 </script>
 </body>
