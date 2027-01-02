@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>登録不要・通信0バイト｜10秒ミニ業務＆現場・PC防衛チェッカー5選（SANO AI-Studio 無料体験版）</title>
+<title>登録不要・通信0バイト｜10秒ミニ業務＆現場・PC防衛チェッカー7選（SANO AI-Studio 無料体験版）</title>
 <style>
   :root {
     --da-bg-standard: #F8F8FB;
@@ -413,7 +413,7 @@
         <button type="button" class="btn btn-reset" id="btnResetAll">過去データを初期化リセット</button>
       </div>
     </div>
-    <h1 class="main-title">10秒で判定｜通信ゼロ・単一HTMLミニ体験ツール5選</h1>
+    <h1 class="main-title">10秒で判定｜通信ゼロ・単一HTMLミニ体験ツール7選</h1>
     <p class="lead-copy">ログイン不要・月額0円。入力した数値やCSVファイルは外部サーバーへ1バイトも送信されず、お手元の画面の中だけで瞬時に計算されます（初期値はすべて架空の見本データです）。</p>
   </div>
 </header>
@@ -443,6 +443,10 @@
     <a href="./dips100wh.html" class="tab-btn" style="text-decoration:none;display:block;">
       ⑥ DIPS停止＆航空100Wh判定
       <span class="tab-sub">飛行日誌3種・3年更新も10秒確認</span>
+    </a>
+    <a href="./moped4kw.html" class="tab-btn" style="text-decoration:none;display:block;">
+      ⑦ 新基準原付125cc 4.0kW判定
+      <span class="tab-sub">無免許違反回避・Lite4車種＆5年総額</span>
     </a>
   </nav>
 
@@ -1346,6 +1350,8 @@ $env:TMP = "D:\AI_Scratch\os_tmp"</div>
 
   function applyHashRoute() {
     var h = (location.hash || "").replace("#", "");
+    if (h === "moped4kw") { window.location.href = "./moped4kw.html"; return; }
+    if (h === "dips100wh") { window.location.href = "./dips100wh.html"; return; }
     if (h === "pc0yen" || h === "csv3sec" || h === "winter15w" || h === "aivideo7" || h === "localvram") {
       switchTab(h);
     }

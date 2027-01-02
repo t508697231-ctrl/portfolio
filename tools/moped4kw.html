@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新基準原付「4.0kW境界線」無免許違反ゼロ＆ホンダLite損得 10秒無料判定チェッカー｜杖つき男（SANO AI-Studio）</title>
+<style>
+  :root {
+    --da-text: #000000;
+    --da-subtext: #333333;
+    --da-bg-standard: #F8F8FB;
+    --da-surface: #FFFFFF;
+    --da-border: #CCCCCC;
+    --da-border-strong: #555555;
+    --da-primary: #0017C1;
+    --da-primary-bg: #E8F0FE;
+    --da-success: #115A36;
+    --da-success-bg: #E6F4EA;
+    --da-warn: #8A5300;
+    --da-warn-bg: #FEF7E0;
+    --da-error: #CE0000;
+    --da-error-bg: #FCE8E6;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: clip;
+    background: var(--da-bg-standard);
+    color: var(--da-text);
+    font-family: "BIZ UDPGothic", "Meiryo", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 18px 16px 56px;
+  }
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--da-success-bg);
+    color: var(--da-success);
+    border: 2px solid var(--da-success);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .status-pill.saved {
+    background: var(--da-primary-bg);
+    color: var(--da-primary);
+    border-color: var(--da-primary);
+  }
+  h1 {
+    font-size: clamp(23px, 3.8vw, 33px);
+    line-height: 1.35;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    color: var(--da-text);
+  }
+  .lead {
+    font-size: 18px;
+    color: var(--da-subtext);
+    margin: 0 0 16px;
+  }
+  .toast {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    background: var(--da-success-bg);
+    color: var(--da-success);
+    border: 2px solid var(--da-success);
+    font-weight: 700;
+    font-size: 17px;
+  }
+  .toast.is-open { display: block; }
+  .action-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  button.btn, label.btn-file, a.btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 56px;
+    padding: 10px 18px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid var(--da-border-strong);
+    background: var(--da-surface);
+    color: var(--da-text);
+    font-family: inherit;
+    text-decoration: none;
+  }
+  button.btn-primary, a.btn-link.primary {
+    background: var(--da-primary);
+    color: #FFFFFF;
+    border-color: var(--da-primary);
+  }
+  button.btn-success {
+    background: var(--da-success);
+    color: #FFFFFF;
+    border-color: var(--da-success);
+  }
+  button.btn-reset {
+    background: var(--da-warn-bg);
+    color: var(--da-warn);
+    border-color: var(--da-warn);
+  }
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  button.tab-btn {
+    min-height: 58px;
+    padding: 10px 14px;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 12px;
+    border: 2px solid var(--da-border-strong);
+    background: var(--da-surface);
+    color: var(--da-text);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button.tab-btn.is-active {
+    background: var(--da-primary);
+    color: #FFFFFF;
+    border-color: var(--da-primary);
+  }
+  .view-panel { display: none; }
+  .view-panel.is-active { display: block; }
+  .card {
+    background: var(--da-surface);
+    border: 2px solid var(--da-border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .card h2 {
+    font-size: 21px;
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--da-border);
+    color: var(--da-text);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .field-box { margin-bottom: 12px; }
+  label.fld-lbl {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 17px;
+    color: var(--da-text);
+  }
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    min-height: 56px;
+    padding: 10px 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--da-text);
+    background: var(--da-surface);
+    border: 2px solid var(--da-border-strong);
+    border-radius: 10px;
+    font-family: inherit;
+  }
+  input[type="range"] {
+    width: 100%;
+    height: 36px;
+    accent-color: var(--da-primary);
+    cursor: pointer;
+  }
+  .preset-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  button.chip-btn {
+    min-height: 48px;
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 2px solid var(--da-border-strong);
+    background: var(--da-surface);
+    color: var(--da-text);
+    cursor: pointer;
+    font-family: inherit;
+  }
+  button.chip-btn.is-selected {
+    background: var(--da-primary-bg);
+    color: var(--da-primary);
+    border-color: var(--da-primary);
+  }
+  .custom-panel {
+    display: none;
+    background: #F1F5F9;
+    border: 2px solid var(--da-border-strong);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+  }
+  .custom-panel.is-open { display: block; }
+  .verdict-box {
+    border-radius: 14px;
+    padding: 20px;
+    border: 3px solid var(--da-success);
+    background: var(--da-success-bg);
+    margin-bottom: 18px;
+  }
+  .verdict-box.is-warn {
+    border-color: var(--da-warn);
+    background: var(--da-warn-bg);
+  }
+  .verdict-box.is-error {
+    border-color: var(--da-error);
+    background: var(--da-error-bg);
+  }
+  .verdict-kicker {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    background: var(--da-success);
+    color: #FFFFFF;
+    margin-bottom: 8px;
+  }
+  .verdict-box.is-warn .verdict-kicker { background: var(--da-warn); }
+  .verdict-box.is-error .verdict-kicker { background: var(--da-error); }
+  .verdict-headline {
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0 0 10px;
+    color: var(--da-text);
+  }
+  .verdict-detail {
+    font-size: 18px;
+    margin: 0;
+    color: var(--da-text);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .kpi-card {
+    background: var(--da-surface);
+    border: 2px solid var(--da-border-strong);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .kpi-lbl {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--da-subtext);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: clamp(24px, 3.2vw, 34px);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--da-text);
+  }
+  .kpi-sub {
+    font-size: 14px;
+    color: var(--da-subtext);
+    margin-top: 4px;
+  }
+  .chart-wrap {
+    margin-top: 12px;
+  }
+  .bar-row {
+    margin: 14px 0;
+  }
+  .bar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 5px;
+  }
+  .bar-track {
+    position: relative;
+    width: 100%;
+    height: 32px;
+    background: #E5E7EB;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #9CA3AF;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 7px;
+  }
+  .limit-marker {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--da-error);
+    z-index: 2;
+  }
+  .limit-caption {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--da-error);
+    margin-top: 6px;
+  }
+  .route-advice {
+    background: var(--da-primary-bg);
+    border: 2px solid var(--da-primary);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+  .route-advice h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    color: var(--da-primary);
+  }
+  .chk-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+    border: 2px solid var(--da-border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: #FAFAFC;
+    cursor: pointer;
+  }
+  .chk-row.is-checked {
+    border-color: var(--da-success);
+    background: var(--da-success-bg);
+  }
+  .chk-row input[type="checkbox"] {
+    width: 28px;
+    height: 28px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: var(--da-success);
+    cursor: pointer;
+  }
+  .chk-title {
+    font-weight: 800;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .chk-desc {
+    font-size: 16px;
+    color: var(--da-subtext);
+    display: block;
+  }
+  table.spec-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  table.spec-tbl th, table.spec-tbl td {
+    border: 1px solid #9CA3AF;
+    padding: 11px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.spec-tbl th {
+    background: #EEF2F6;
+    font-weight: 800;
+  }
+  .human-bar {
+    background: var(--da-primary);
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-weight: 800;
+    font-size: 18px;
+    margin: 20px 0 18px;
+  }
+  .exit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .exit-card {
+    display: block;
+    text-decoration: none;
+    color: var(--da-text);
+    background: var(--da-surface);
+    border: 2px solid var(--da-primary);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .exit-card strong {
+    display: block;
+    font-size: 18px;
+    color: var(--da-primary);
+    margin-bottom: 6px;
+  }
+  .exit-card span {
+    display: block;
+    font-size: 15px;
+    color: var(--da-subtext);
+  }
+  footer {
+    font-size: 15px;
+    color: var(--da-subtext);
+    text-align: center;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--da-border);
+  }
+  @media (max-width: 768px) {
+    .tab-bar, .grid-2, .grid-3, .grid-4, .kpi-grid, .exit-grid {
+      grid-template-columns: 1fr;
+    }
+    table.spec-tbl, table.spec-tbl thead, table.spec-tbl tbody, table.spec-tbl tr, table.spec-tbl th, table.spec-tbl td {
+      display: block;
+      width: 100%;
+    }
+    table.spec-tbl thead { display: none; }
+    table.spec-tbl tr {
+      margin-bottom: 12px;
+      border: 2px solid var(--da-border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    table.spec-tbl td {
+      border: none;
+      border-bottom: 1px solid var(--da-border);
+    }
+  }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #FFFFFF; font-size: 13px; }
+    .wrap { max-width: 100%; padding: 0; }
+    .view-panel { display: block !important; }
+    .card, .verdict-box { break-inside: avoid; border: 1px solid #000000; margin-bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="pill-row">
+      <span class="status-pill" id="netStatusBadge">● 電波なしでも端末の中だけで動く保存（外部通信0B）</span>
+      <span class="status-pill saved" id="saveStatusBadge">端末保存済 (初期見本)</span>
+    </div>
+  </div>
+
+  <div class="toast" id="feedbackToast" role="status" aria-live="polite"></div>
+
+  <h1>新基準原付「4.0kW境界線」無免許違反ゼロ＆ホンダLite損得 10秒無料判定チェッカー</h1>
+  <p class="lead">手持ちの免許・検討中の車種・普段走る道の3つを選ぶだけで、「無免許違反にならないか」「白ナンバー新基準原付と小型二輪免許の5年総額差」をその場で判定します（登録不要・入力データは外部へ送信されません）。</p>
+
+  <div class="action-toolbar no-print">
+    <button type="button" class="btn btn-success" id="btnManualSave">端末に手動保存</button>
+    <button type="button" class="btn" id="btnCopySummary">判定結果をテキストコピー</button>
+    <button type="button" class="btn" id="btnExportCsv">店頭チェック表CSV出力</button>
+    <button type="button" class="btn" id="btnExportJson">JSON控え出力</button>
+    <label class="btn-file" for="jsonImportInput">JSON控え読込<input type="file" id="jsonImportInput" accept=".json,application/json" style="display:none"></label>
+    <button type="button" class="btn" id="btnPrintSheet">A4印刷・PDF保存</button>
+    <button type="button" class="btn btn-reset" id="btnResetSample">見本データを初期化リセット</button>
+  </div>
+
+  <div class="tab-bar no-print" role="tablist" aria-label="機能切り替え">
+    <button type="button" class="tab-btn is-active" id="tabBtnJudge" data-target="panelJudge">① 10秒違反ゼロ＆5年損得判定</button>
+    <button type="button" class="tab-btn" id="tabBtnChecklist" data-target="panelChecklist">② 販売店6項目チェック表 (<span id="chkCountBadge">2/6</span>)</button>
+    <button type="button" class="tab-btn" id="tabBtnCompare" data-target="panelCompare">③ ホンダLite 4車種・法規一覧</button>
+  </div>
+
+  <!-- TAB 1: 10秒判定＆5年損得 -->
+  <section class="view-panel is-active" id="panelJudge">
+    <div class="card">
+      <h2>STEP 1：あなたの免許・気になる車種・普段のルートを選択</h2>
+
+      <div class="field-box">
+        <span class="fld-lbl">よく選ばれる車種をワンタップ反映：</span>
+        <div class="preset-chips no-print" id="presetChipsWrap">
+          <button type="button" class="chip-btn is-selected" data-preset="cub110_lite">スーパーカブ110 Lite (34.1万円・白)</button>
+          <button type="button" class="chip-btn" data-preset="dio110_lite">Dio110 Lite (23.98万円・白)</button>
+          <button type="button" class="chip-btn" data-preset="crosscub110_lite">クロスカブ110 Lite (40.15万円・白)</button>
+          <button type="button" class="chip-btn" data-preset="cub110_pro_lite">カブ110プロ Lite (38.5万円・白)</button>
+          <button type="button" class="chip-btn" data-preset="pink_cub110">通常カブ110 (35.2万円・ピンク5.9kW)</button>
+          <button type="button" class="chip-btn" data-preset="custom">店頭・中古車の数値を自由入力</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field-box">
+          <label class="fld-lbl" for="licenseSelect">① 今お持ちの運転免許</label>
+          <select id="licenseSelect">
+            <option value="car_or_moped">普通自動車免許 または 原付免許のみ</option>
+            <option value="small_moto_up">AT小型限定普通二輪免許 以上の二輪免許あり</option>
+          </select>
+        </div>
+
+        <div class="field-box">
+          <label class="fld-lbl" for="vehicleSelect">② 検討しているバイク区分・車種</label>
+          <select id="vehicleSelect">
+            <option value="cub110_lite">ホンダ スーパーカブ110 Lite（109cc・3.5kW・白）</option>
+            <option value="dio110_lite">ホンダ Dio110 Lite（109cc・3.7kW・白）</option>
+            <option value="cub110_pro_lite">ホンダ スーパーカブ110プロ Lite（109cc・3.5kW・白）</option>
+            <option value="crosscub110_lite">ホンダ クロスカブ110 Lite（109cc・3.5kW・白）</option>
+            <option value="legacy_50cc">従来の50cc原付（49cc・2.7kW目安・白）</option>
+            <option value="pink_cub110">従来の110〜125cc原付二種（ピンク・5.9kW例）</option>
+            <option value="custom">店頭・中古車の数値を直接入力する</option>
+          </select>
+        </div>
+
+        <div class="field-box">
+          <label class="fld-lbl" for="routeSelect">③ 普段走るメインの道・使い方</label>
+          <select id="routeSelect">
+            <option value="local_5km">片道5km圏内の駅・買い物・生活道路が中心</option>
+            <option value="arterial_3lane">片道5〜15km・片側3車線交差点や幹線道路あり</option>
+            <option value="tandem_bypass">二人乗りをしたい・流れの速いバイパスを走る</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="custom-panel" id="customInputsPanel">
+        <div class="grid-4">
+          <div>
+            <label class="fld-lbl" for="customCcInput">総排気量 (cc)</label>
+            <input type="number" id="customCcInput" min="49" max="250" step="1" value="109">
+          </div>
+          <div>
+            <label class="fld-lbl" for="customKwInput">最高出力 (kW)</label>
+            <input type="number" id="customKwInput" min="1.0" max="15.0" step="0.1" value="3.5">
+          </div>
+          <div>
+            <label class="fld-lbl" for="customPlateSelect">ナンバー区分・4.0kW確認表示</label>
+            <select id="customPlateSelect">
+              <option value="white">白ナンバー（国交省4.0kW以下認定/確認済車）</option>
+              <option value="pink">ピンク/黄色ナンバー（従来の原付二種・未認定車）</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld-lbl" for="customPriceInput">車両税込価格 (円)</label>
+            <input type="number" id="customPriceInput" min="30000" max="800000" step="1000" value="341000">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="field-box">
+          <label class="fld-lbl" for="schoolCostRange">AT小型二輪 教習所費用の試算目安：<span id="schoolCostLabel">75,000円</span>（普通車免許あり最短2〜3日）</label>
+          <input type="range" id="schoolCostRange" min="0" max="150000" step="5000" value="75000">
+        </div>
+        <div class="field-box">
+          <label class="fld-lbl" for="memoInput">用途・検討メモ（印刷・保存控えに記載）</label>
+          <input type="text" id="memoInput" value="自宅〜駅前通勤ルート（見本：山田 太郎）" maxlength="80">
+        </div>
+      </div>
+    </div>
+
+    <!-- 判定結果ボックス -->
+    <div class="verdict-box" id="verdictBox">
+      <span class="verdict-kicker" id="verdictKicker">判定結果</span>
+      <div class="verdict-headline" id="verdictHeadline">読み込み中...</div>
+      <p class="verdict-detail" id="verdictDetail"></p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-lbl">適用される法定最高速度</div>
+          <div class="kpi-val" id="kpiSpeed">30 km/h</div>
+          <div class="kpi-sub" id="kpiRuleSub">片側3車線以上は二段階右折・1人乗り</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">毎年の軽自動車税（種別割）</div>
+          <div class="kpi-val" id="kpiTax">年 2,000円</div>
+          <div class="kpi-sub" id="kpiInsSub">車のファミリーバイク特約も対象</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">5年総額差（小型二輪ピンク比）</div>
+          <div class="kpi-val" id="kpiDiff5yr">-88,000円</div>
+          <div class="kpi-sub" id="kpiDiffSub">60か月換算で月あたり約1,467円の差</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 原点0比例グラフ2種 -->
+    <div class="grid-2">
+      <div class="card">
+        <h2>原点0.0kW比例グラフ：最高出力と「4.0kW境界線」</h2>
+        <p style="margin:0 0 10px;font-size:16px;color:var(--da-subtext);">赤縦線が原付免許・普通車免許で乗れる上限（4.0kW）です。0.1kWでも超える車両は小型二輪以上の免許が必要です。</p>
+        <div class="chart-wrap" id="powerChartWrap"></div>
+        <div class="limit-caption">▲ 赤線＝道路交通法施行規則 新基準原付の上限「4.0kW」（10.0kW満点スケールで左から40%位置）</div>
+      </div>
+
+      <div class="card">
+        <h2>原点0円比例グラフ：車両価格＋教習費＋5年税金総額</h2>
+        <p style="margin:0 0 10px;font-size:16px;color:var(--da-subtext);">白ナンバーLiteと、同クラスのピンクナンバー原付二種（車両差額＋教習費＋軽自動車税5年分）の総額比較です。</p>
+        <div class="chart-wrap" id="costChartWrap"></div>
+        <div class="route-advice" id="routeAdviceBox">
+          <h3 id="routeAdviceTitle">あなたの走る道に対する最適ルート提案</h3>
+          <p id="routeAdviceText" style="margin:0;font-size:17px;"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 販売店6項目チェック表 -->
+  <section class="view-panel" id="panelChecklist">
+    <div class="card">
+      <h2>販売店へそのまま持っていける「買い間違い・違反ゼロ」実車6項目チェック表</h2>
+      <p style="margin:0 0 14px;color:var(--da-subtext);">見積書をもらう前や中古車を見る時に、上から順番にタップして確認してください（チェック状態は端末に保存でき、A4印刷にも対応しています）。</p>
+      <div id="checklistContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ホンダLite 4車種 vs ピンクナンバー一覧 -->
+  <section class="view-panel" id="panelCompare">
+    <div class="card">
+      <h2>ホンダ「新基準原付 Liteシリーズ」主要4車種 vs 従来の原付二種110cc 公式諸元比較</h2>
+      <p style="margin:0 0 10px;font-size:16px;color:var(--da-subtext);">2025年4月1日施行の道路交通法施行規則改正（総排気量50cc超125cc以下・最高出力4.0kW以下）およびHonda公式発表諸元に基づく一覧です。</p>
+      <table class="spec-tbl">
+        <thead>
+          <tr>
+            <th>車種名・区分</th>
+            <th>税込希望小売価格（同系ピンク車との差）</th>
+            <th>排気量・最高出力</th>
+            <th>ナンバー・税金・主な標準装備</th>
+            <th>必要免許・交通ルール</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dio110 Lite</strong><br>（新基準原付・2025/11/20発売）</td>
+            <td><strong>239,800円</strong><br>（Dio110ベーシック250,800円より11,000円安い）</td>
+            <td>109cc<br><strong>3.7kW</strong> (5.0PS)</td>
+            <td>白色ナンバー ／ 年税2,000円<br>車重95kg・シート高745mm・アイドリングストップ・14インチホイール</td>
+            <td>原付免許・普通車免許OK<br>最高30km/h・二段階右折・1人乗り</td>
+          </tr>
+          <tr>
+            <td><strong>スーパーカブ110 Lite</strong><br>（新基準原付・2025/12/11発売・型式8BH-JA76）</td>
+            <td><strong>341,000円</strong><br>（通常カブ110の352,000円より11,000円安い）</td>
+            <td>109cc<br><strong>3.5kW</strong> (4.8PS)</td>
+            <td>白色ナンバー ／ 年税2,000円<br>車重101kg・<strong>前輪ディスクブレーキ＋1ch ABS＋キャストホイール＆チューブレス標準</strong></td>
+            <td>原付免許・普通車免許OK<br>最高30km/h・二段階右折・1人乗り</td>
+          </tr>
+          <tr>
+            <td><strong>スーパーカブ110 プロ Lite</strong><br>（新基準原付・2025/12/11発売・配達業務向け）</td>
+            <td><strong>385,000円</strong><br>（通常プロ396,000円より11,000円安い）</td>
+            <td>109cc<br><strong>3.5kW</strong> (4.8PS)</td>
+            <td>白色ナンバー ／ 年税2,000円<br>車重111kg・シート高740mm・大型フロントバスケット＆リアキャリア・前輪ABS</td>
+            <td>原付免許・普通車免許OK<br>最高30km/h・二段階右折・最大積載30kg</td>
+          </tr>
+          <tr>
+            <td><strong>クロスカブ110 Lite</strong><br>（新基準原付・2025/12/11発売・アウトドア仕様）</td>
+            <td><strong>401,500円</strong><br>（通常クロスカブ412,500円より11,000円安い）</td>
+            <td>109cc<br><strong>3.5kW</strong> (4.8PS)</td>
+            <td>白色ナンバー ／ 年税2,000円<br>車重107kg・シート高784mm・前輪ディスクABS・17インチセミブロックタイヤ</td>
+            <td>原付免許・普通車免許OK<br>最高30km/h・二段階右折・1人乗り</td>
+          </tr>
+          <tr>
+            <td><strong>従来のスーパーカブ110（参考比較）</strong><br>（原付二種・小型限定普通二輪）</td>
+            <td><strong>352,000円</strong></td>
+            <td>109cc<br><strong>5.9kW</strong> (8.0PS)</td>
+            <td>ピンク色ナンバー ／ 年税2,400円<br>前輪ディスクABS標準・タンデムステップ付</td>
+            <td><strong>AT小型二輪免許以上が必須</strong>（原付免許は即無免許違反）<br>法定60km/h・二段階右折不要・2人乗り可</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="human-bar" id="humanActionBar">
+    人がやること：購入前に車体後ろの「白ナンバー台座」と「最高出力4.0kW以下シール」を販売店で直接確認する
+  </div>
+
+  <div class="exit-grid no-print">
+    <a class="exit-card" href="https://t508697231-ctrl.github.io/portfolio/tools/" target="_blank" rel="noopener">
+      <strong>① 他の登録不要・10秒無料ツール一覧</strong>
+      <span>スマホ・PCのブラウザだけで動く生活・現場チェックツール集（外部送信ゼロ）</span>
+    </a>
+    <a class="exit-card" href="https://note.com/sano_aistudio" target="_blank" rel="noopener">
+      <strong>② 公式note 深掘り検証記事＆複数台管理台帳</strong>
+      <span>新基準原付の一次法規解説（個人向けは無料パートで完結）と社用・店舗向け複数台管理HTML</span>
+    </a>
+    <a class="exit-card" href="https://www.city.fuji.shizuoka.jp/1010300000/p007650.html" target="_blank" rel="noopener">
+      <strong>③ 自治体公式「新基準原付」案内ページ（例：富士市）</strong>
+      <span>軽自動車税（年2,000円）・白色ナンバー交付条件・交通ルールの一次自治体案内を確認</span>
+    </a>
+  </div>
+
+  <footer>
+    発行・制作：杖つき男（SANO AI-Studio）｜2025年4月1日施行 道路交通法施行規則改正・Honda公式諸元準拠（本ツールは一般的な法規・諸元の目安確認用であり、購入・登録時は販売店および管轄自治体の最新案内をご確認ください）
+  </footer>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  var STORAGE_KEY = "sano_moped_4kw_free_checker_v1";
+
+  var VEHICLES = {
+    cub110_lite: {
+      name: "ホンダ スーパーカブ110 Lite",
+      cc: 109,
+      kw: 3.5,
+      plate: "white",
+      price: 341000,
+      pairedPinkName: "通常スーパーカブ110（ピンク・5.9kW）",
+      pairedPinkPrice: 352000,
+      pairedPinkKw: 5.9,
+      equipNote: "前輪ディスクブレーキ＋1ch ABS・キャストホイール標準装備（型式8BH-JA76）"
+    },
+    dio110_lite: {
+      name: "ホンダ Dio110 Lite",
+      cc: 109,
+      kw: 3.7,
+      plate: "white",
+      price: 239800,
+      pairedPinkName: "Dio110・ベーシック（ピンク）",
+      pairedPinkPrice: 250800,
+      pairedPinkKw: 6.4,
+      equipNote: "シート高745mm・車重95kg・アイドリングストップ搭載スクーター"
+    },
+    cub110_pro_lite: {
+      name: "ホンダ スーパーカブ110 プロ Lite",
+      cc: 109,
+      kw: 3.5,
+      plate: "white",
+      price: 385000,
+      pairedPinkName: "通常スーパーカブ110 プロ（ピンク）",
+      pairedPinkPrice: 396000,
+      pairedPinkKw: 5.9,
+      equipNote: "大型前カゴ＆大型リアキャリア・前輪ディスクABS標準（シート高740mm）"
+    },
+    crosscub110_lite: {
+      name: "ホンダ クロスカブ110 Lite",
+      cc: 109,
+      kw: 3.5,
+      plate: "white",
+      price: 401500,
+      pairedPinkName: "通常クロスカブ110（ピンク）",
+      pairedPinkPrice: 412500,
+      pairedPinkKw: 5.9,
+      equipNote: "前輪ディスクABS・17インチセミブロックタイヤ標準（シート高784mm）"
+    },
+    legacy_50cc: {
+      name: "従来の50cc原付（参考比較）",
+      cc: 49,
+      kw: 2.7,
+      plate: "white",
+      price: 200000,
+      pairedPinkName: "通常110ccクラス（ピンク・Dio110ベーシック例）",
+      pairedPinkPrice: 250800,
+      pairedPinkKw: 5.9,
+      equipNote: "新排ガス規制により国内新規生産が終了しつつある従来50cc区分"
+    },
+    pink_cub110: {
+      name: "従来の110〜125cc原付二種（通常カブ110等・ピンクナンバー）",
+      cc: 109,
+      kw: 5.9,
+      plate: "pink",
+      price: 352000,
+      pairedPinkName: "通常スーパーカブ110（ピンク・5.9kW）",
+      pairedPinkPrice: 352000,
+      pairedPinkKw: 5.9,
+      equipNote: "最高出力4.0kW超の原付二種（法定60km/h・二段階右折不要・2人乗り可）"
+    }
+  };
+
+  var CHECKLIST_ITEMS = [
+    {
+      id: "chk_plate",
+      title: "① 交付ナンバー区分が「白色（原付一種・新基準原付）」になっているか",
+      desc: "ピンク色や黄色ナンバーの車両は原付二種のため、普通車免許・原付免許だけでは無免許運転になります。"
+    },
+    {
+      id: "chk_seal",
+      title: "② 型式認定番号標 または 国土交通省「最高出力4.0kW以下確認シール／確認済書」があるか",
+      desc: "従来のピンクナンバー中古車のナンバーだけ白に変えることはできません。新基準原付として認定された車体か確認します。"
+    },
+    {
+      id: "chk_lite_name",
+      title: "③ 見積書と車体名の末尾に「Lite（ライト）」が付いているか",
+      desc: "スーパーカブ110 Lite（341,000円）と通常スーパーカブ110（352,000円）は外観がそっくりなため見積書の型式まで確認します。"
+    },
+    {
+      id: "chk_abs_seat",
+      title: "④ 実車に跨ってシート高（足つき）・取り回し・前輪ABS有無を確かめたか",
+      desc: "50ccより車格が一回り大きいため（95〜111kg）、押し歩きや駐輪場スペースに収まるかを実車で確かめます。"
+    },
+    {
+      id: "chk_3rules",
+      title: "⑤ 普段走る道に「時速30km制限・片側3車線以上の二段階右折」を当てはめて無理がないか",
+      desc: "車体が110ccでも交通ルールは50cc原付と完全に同じ（30km/h・二段階右折・二人乗り禁止・最大積載30kg）です。"
+    },
+    {
+      id: "chk_insurance",
+      title: "⑥ マイカーの自動車保険「ファミリーバイク特約」の対象確認（二重加入防止）をしたか",
+      desc: "新基準原付も法律上の原付一種区分のため、ご家族の自動車保険のファミリーバイク特約がそのまま使えます。"
+    }
+  ];
+
+  function getDefaultState() {
+    return {
+      activeTab: "panelJudge",
+      license: "car_or_moped",
+      vehicleKey: "cub110_lite",
+      route: "local_5km",
+      customCc: 109,
+      customKw: 3.5,
+      customPlate: "white",
+      customPrice: 341000,
+      schoolCost: 75000,
+      memo: "自宅〜駅前通勤ルート（見本：山田 太郎）",
+      checks: {
+        chk_plate: true,
+        chk_seal: true,
+        chk_lite_name: false,
+        chk_abs_seat: false,
+        chk_3rules: false,
+        chk_insurance: false
+      },
+      savedAt: "初期見本"
+    };
+  }
+
+  var state = getDefaultState();
+  var toastTimer = null;
+
+  function formatYen(n) {
+    var num = Math.round(Number(n) || 0);
+    var sign = num < 0 ? "-" : "";
+    var absStr = String(Math.abs(num)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return sign + absStr + "円";
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById("feedbackToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("is-open");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      el.classList.remove("is-open");
+    }, 4200);
+  }
+
+  function updateOnlineBadge() {
+    var badge = document.getElementById("netStatusBadge");
+    if (!badge) return;
+    var online = (typeof navigator !== "undefined" && navigator.onLine === false) ? false : true;
+    if (online) {
+      badge.textContent = "● 電波なしでも端末の中だけで動く保存（外部通信0B・現在オンライン）";
+    } else {
+      badge.textContent = "● 機内モード・オフライン稼働中（外部通信0Bで100%動作中）";
+    }
+  }
+
+  function loadSavedState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        var def = getDefaultState();
+        state.activeTab = parsed.activeTab || def.activeTab;
+        state.license = parsed.license || def.license;
+        state.vehicleKey = parsed.vehicleKey || def.vehicleKey;
+        state.route = parsed.route || def.route;
+        state.customCc = Number(parsed.customCc) || def.customCc;
+        state.customKw = Number(parsed.customKw) || def.customKw;
+        state.customPlate = parsed.customPlate || def.customPlate;
+        state.customPrice = Number(parsed.customPrice) || def.customPrice;
+        state.schoolCost = (parsed.schoolCost !== undefined) ? Number(parsed.schoolCost) : def.schoolCost;
+        state.memo = (typeof parsed.memo === "string") ? parsed.memo : def.memo;
+        state.savedAt = parsed.savedAt || "読込済";
+        if (parsed.checks && typeof parsed.checks === "object") {
+          for (var k in def.checks) {
+            state.checks[k] = Boolean(parsed.checks[k]);
+          }
+        }
+      }
+    } catch (e) {
+      // Ignore storage access restriction in sandboxed preview
+    }
+  }
+
+  function saveStateToDevice(customLabel) {
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, "0");
+    var mm = String(now.getMinutes()).padStart(2, "0");
+    var ss = String(now.getSeconds()).padStart(2, "0");
+    state.savedAt = customLabel || (hh + ":" + mm + ":" + ss);
+    var savedOk = false;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      savedOk = true;
+    } catch (e) {
+      savedOk = false;
+    }
+    var badge = document.getElementById("saveStatusBadge");
+    if (badge) {
+      badge.textContent = savedOk ? ("端末保存済 (" + state.savedAt + ")") : ("画面保持中 (" + state.savedAt + ")");
+    }
+    return savedOk;
+  }
+
+  function getActiveVehicle() {
+    if (state.vehicleKey === "custom") {
+      var cc = Math.max(49, Math.min(250, Number(state.customCc) || 109));
+      var kw = Math.max(0.5, Math.min(20.0, Number(state.customKw) || 3.5));
+      var price = Math.max(10000, Math.min(1000000, Number(state.customPrice) || 341000));
+      var plate = state.customPlate === "pink" ? "pink" : "white";
+      return {
+        name: "自由入力車両（" + cc + "cc・" + kw.toFixed(1) + "kW・" + (plate === "white" ? "白ナンバー" : "ピンク等") + "）",
+        cc: cc,
+        kw: kw,
+        plate: plate,
+        price: price,
+        pairedPinkName: "同クラス原付二種（ピンクナンバー比較目安）",
+        pairedPinkPrice: plate === "pink" ? price : (price + 11000),
+        pairedPinkKw: 5.9,
+        equipNote: "販売店の諸元表・国交省最高出力確認シールを必ずご確認ください"
+      };
+    }
+    return VEHICLES[state.vehicleKey] || VEHICLES.cub110_lite;
+  }
+
+  function computeEvaluation() {
+    var v = getActiveVehicle();
+    var isNewMopedLegalSpec = (v.cc <= 125 && v.kw <= 4.0 && v.plate === "white");
+    var isCarOrMopedOnly = (state.license === "car_or_moped");
+
+    var legalStatus = "ok"; // ok | warn | error
+    var kicker = "";
+    var headline = "";
+    var detail = "";
+    var speedStr = "";
+    var ruleSub = "";
+    var taxYear = 2000;
+
+    if (!isNewMopedLegalSpec && isCarOrMopedOnly) {
+      legalStatus = "error";
+      kicker = "× 危険：即・無免許運転違反（絶対に運転不可）";
+      headline = "そのバイク（" + v.kw.toFixed(1) + "kW / " + (v.plate === "white" ? "白登録不可枠" : "ピンク等") + "）は普通車・原付免許では運転できません！";
+      detail = "総排気量が125cc以下でも、最高出力が4.0kWを0.1kWでも超える車両や従来のピンクナンバー原付二種に原付免許・普通車免許で乗ると無免許運転違反になります。乗るにはAT小型二輪以上の免許取得、または白ナンバーの「Lite（4.0kW以下）」への変更が必要です。";
+      speedStr = "運転不可";
+      ruleSub = "AT小型限定普通二輪免許以上が必須";
+      taxYear = (v.cc > 90) ? 2400 : 2000;
+    } else if (isNewMopedLegalSpec) {
+      taxYear = 2000;
+      speedStr = "30 km/h";
+      ruleSub = "片側3車線以上は二段階右折・1人乗り厳守";
+      if (state.route === "tandem_bypass") {
+        legalStatus = "warn";
+        kicker = "▲ 免許はOKだが用途に不一致（二人乗り・バイパスは違反）";
+        headline = v.name + "は今の免許で乗れますが、「二人乗り・自動車専用道」は完全禁止です！";
+        detail = "最高出力" + v.kw.toFixed(1) + "kW（上限4.0kW以下）・白色ナンバーのため普通車・原付免許で今日から運転できますが、二人乗りや時速30km超の走行は違反になります。二人乗りや幹線バイパス走行が必要なら、最短2〜3日のAT小型二輪免許＋ピンクナンバー車を選んでください。";
+      } else if (state.route === "arterial_3lane") {
+        legalStatus = "warn";
+        kicker = "○ 合法で運転OK（ただし幹線道路の30km/h・二段階右折に注意）";
+        headline = v.name + "は普通車・原付免許で合法！ただし片側3車線幹線ルートなら小型二輪も要比較";
+        detail = "最高出力" + v.kw.toFixed(1) + "kW（4.0kW以下）の新基準原付なので今の免許のまま乗れます（" + v.equipNote + "）。ただし流れの速い幹線道路や片側3車線交差点が多い通勤では30km/h制限と二段階右折が負担になりやすいため、下の5年総額差を見て小型二輪免許と比較するのが正解です。";
+      } else {
+        legalStatus = "ok";
+        kicker = "◎ 合法・ルート相性も最適（教習費0円で今日から乗れる）";
+        headline = v.name + "は普通車・原付免許で今日から合法！片道5km生活道路にベストマッチです";
+        detail = "最高出力" + v.kw.toFixed(1) + "kW（上限4.0kW以下）・白ナンバー・年税2,000円（車のファミリーバイク特約も対象）。" + v.equipNote + "。50ccで苦しかった坂道発進に余裕が生まれ、駅や買い物の近距離移動なら教習所代ゼロで最もお得に乗れます。";
+      }
+    } else {
+      // Pink plate + user already holds small_moto_up license
+      legalStatus = "ok";
+      taxYear = (v.cc > 90) ? 2400 : 2000;
+      speedStr = "60 km/h";
+      ruleSub = "二段階右折不要・二人乗り可（免許1年以上）";
+      kicker = "◎ 二輪免許保有・原付二種（ピンクナンバー）で快適走行OK";
+      headline = "すでに小型二輪以上の免許をお持ちなので、60km/h・二段階右折なしの原付二種にそのまま乗れます！";
+      detail = v.name + "（最高出力" + v.kw.toFixed(1) + "kW）はあなたの二輪免許で合法的に運転できます。法定60km/h・二段階右折不要で幹線道路の流れにも余裕で乗れ、車のファミリーバイク特約（125cc以下）もそのまま使えます。";
+    }
+
+    // 5-year total cost comparison (White-plate Lite vs Pink-plate + School cost)
+    var liteBasePrice = (v.plate === "pink" && state.vehicleKey === "pink_cub110") ? 341000 : v.price;
+    var pinkBasePrice = v.pairedPinkPrice;
+    var effectiveSchool = isCarOrMopedOnly ? state.schoolCost : 0;
+
+    var lite5yr = liteBasePrice + (2000 * 5);
+    var pink5yr = pinkBasePrice + effectiveSchool + (2400 * 5);
+    var diff5yr = lite5yr - pink5yr; // negative means Lite is cheaper by |diff5yr|
+
+    return {
+      vehicle: v,
+      legalStatus: legalStatus,
+      kicker: kicker,
+      headline: headline,
+      detail: detail,
+      speedStr: speedStr,
+      ruleSub: ruleSub,
+      taxYear: taxYear,
+      liteBasePrice: liteBasePrice,
+      pinkBasePrice: pinkBasePrice,
+      effectiveSchool: effectiveSchool,
+      lite5yr: lite5yr,
+      pink5yr: pink5yr,
+      diff5yr: diff5yr
+    };
+  }
+
+  function renderChartsAndVerdict() {
+    var ev = computeEvaluation();
+
+    var vbox = document.getElementById("verdictBox");
+    vbox.className = "verdict-box" + (ev.legalStatus === "error" ? " is-error" : (ev.legalStatus === "warn" ? " is-warn" : ""));
+    document.getElementById("verdictKicker").textContent = ev.kicker;
+    document.getElementById("verdictHeadline").textContent = ev.headline;
+    document.getElementById("verdictDetail").textContent = ev.detail;
+    document.getElementById("kpiSpeed").textContent = ev.speedStr;
+    document.getElementById("kpiRuleSub").textContent = ev.ruleSub;
+    document.getElementById("kpiTax").textContent = "年 " + formatYen(ev.taxYear);
+
+    var absDiff = Math.abs(ev.diff5yr);
+    var monthlyDiff = Math.round(absDiff / 60);
+    if (ev.diff5yr <= 0) {
+      document.getElementById("kpiDiff5yr").textContent = "Liteが " + formatYen(absDiff) + " 安い";
+      document.getElementById("kpiDiffSub").textContent = "5年（60か月）換算で月あたり約 " + formatYen(monthlyDiff) + " の差";
+    } else {
+      document.getElementById("kpiDiff5yr").textContent = "+" + formatYen(absDiff);
+      document.getElementById("kpiDiffSub").textContent = "二輪免許保有済みなら価格差は月あたり約 " + formatYen(monthlyDiff);
+    }
+
+    // Chart 1: Origin 0.0kW scale (max 10.0kW)
+    var maxKwScale = 10.0;
+    var limitPct = (4.0 / maxKwScale) * 100;
+    var rowsPower = [
+      { label: "従来の50cc原付（白ナンバー代表値）", val: 2.7, color: "#4D4D4D" },
+      {
+        label: "選択中：" + ev.vehicle.name,
+        val: ev.vehicle.kw,
+        color: (ev.vehicle.kw <= 4.0 && ev.vehicle.plate === "white") ? "#115A36" : "#CE0000"
+      },
+      { label: "従来の110cc原付二種（通常カブ110・ピンク）", val: 5.9, color: "#0017C1" }
+    ];
+    var pHtml = "";
+    for (var i = 0; i < rowsPower.length; i++) {
+      var r = rowsPower[i];
+      var pct = Math.min(100, Math.max(0, (r.val / maxKwScale) * 100));
+      pHtml += '<div class="bar-row">' +
+        '<div class="bar-head"><span>' + r.label + '</span><span>' + r.val.toFixed(1) + ' kW</span></div>' +
+        '<div class="bar-track">' +
+          '<div class="limit-marker" style="left:' + limitPct.toFixed(1) + '%;" title="新基準原付上限 4.0kW"></div>' +
+          '<div class="bar-fill" style="width:' + pct.toFixed(1) + '%;background:' + r.color + ';"></div>' +
+        '</div>' +
+      '</div>';
+    }
+    document.getElementById("powerChartWrap").innerHTML = pHtml;
+
+    // Chart 2: Origin 0 Yen 5-year total
+    var maxYen = Math.max(ev.lite5yr, ev.pink5yr, 500000);
+    var litePct = Math.min(100, (ev.lite5yr / maxYen) * 100);
+    var pinkPct = Math.min(100, (ev.pink5yr / maxYen) * 100);
+    var cHtml = '' +
+      '<div class="bar-row">' +
+        '<div class="bar-head"><span>白ナンバー新基準原付（教習0円＋税5年10,000円込）</span><span>' + formatYen(ev.lite5yr) + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + litePct.toFixed(1) + '%;background:#115A36;"></div></div>' +
+      '</div>' +
+      '<div class="bar-row">' +
+        '<div class="bar-head"><span>ピンク原付二種（教習' + formatYen(ev.effectiveSchool) + '＋税5年12,000円込）</span><span>' + formatYen(ev.pink5yr) + '</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pinkPct.toFixed(1) + '%;background:#0017C1;"></div></div>' +
+      '</div>';
+    document.getElementById("costChartWrap").innerHTML = cHtml;
+
+    var advTitle = document.getElementById("routeAdviceTitle");
+    var advText = document.getElementById("routeAdviceText");
+    if (state.route === "local_5km") {
+      advTitle.textContent = "結論：片道5kmの生活道路なら「白ナンバー新基準原付（Lite）」が合理的";
+      advText.textContent = "5年総額で" + formatYen(absDiff) + "安く、教習所へ通う時間もゼロで今日から乗れます。前輪ディスクABS標準のカブ110 Liteや低シート高のDio110 Liteが最適です。";
+    } else if (state.route === "arterial_3lane") {
+      advTitle.textContent = "結論：幹線道路・3車線交差点があるなら「月約" + formatYen(monthlyDiff) + "の差でAT小型二輪」も有力";
+      advText.textContent = "5年間の差額" + formatYen(absDiff) + "は1か月あたり約" + formatYen(monthlyDiff) + "です。毎日の通勤で30km/h制限と二段階右折に気を遣うなら、最短2〜3日でAT小型二輪免許を取ってピンクナンバー（法定60km/h）に乗る方がストレスなく走れます。";
+    } else {
+      advTitle.textContent = "結論：二人乗り・バイパス利用なら「AT小型二輪免許＋ピンクナンバー」一択";
+      advText.textContent = "白ナンバーの新基準原付は二人乗り・自動車専用道が法律で禁止されています。必ずAT小型二輪以上の免許とピンクナンバー車（原付二種）を選んでください。";
+    }
+
+    // Dynamic bottom action bar
+    var humanBar = document.getElementById("humanActionBar");
+    if (ev.legalStatus === "error") {
+      humanBar.textContent = "人がやること：ピンクナンバー車を普通車免許で契約せず、車名末尾に「Lite」が付いた白ナンバー4.0kW以下車へ切り替える";
+    } else {
+      humanBar.textContent = "人がやること：購入前に車体後ろの「白ナンバー台座」と「最高出力4.0kW以下シール」、見積書の「Lite」表記を直接確認する";
+    }
+  }
+
+  function renderChecklist() {
+    var box = document.getElementById("checklistContainer");
+    var doneCount = 0;
+    var html = "";
+    for (var i = 0; i < CHECKLIST_ITEMS.length; i++) {
+      var item = CHECKLIST_ITEMS[i];
+      var checked = Boolean(state.checks[item.id]);
+      if (checked) doneCount++;
+      html += '<label class="chk-row' + (checked ? ' is-checked' : '') + '" for="' + item.id + '">' +
+        '<input type="checkbox" id="' + item.id + '" data-chk="' + item.id + '"' + (checked ? ' checked' : '') + '>' +
+        '<span><span class="chk-title">' + item.title + '</span><span class="chk-desc">' + item.desc + '</span></span>' +
+      '</label>';
+    }
+    box.innerHTML = html;
+    var badge = document.getElementById("chkCountBadge");
+    if (badge) badge.textContent = doneCount + "/" + CHECKLIST_ITEMS.length;
+
+    var inputs = box.querySelectorAll("input[type='checkbox']");
+    for (var j = 0; j < inputs.length; j++) {
+      inputs[j].addEventListener("change", function(e) {
+        var cid = e.target.getAttribute("data-chk");
+        state.checks[cid] = Boolean(e.target.checked);
+        renderChecklist();
+        saveStateToDevice();
+      });
+    }
+  }
+
+  function syncFormFromState() {
+    document.getElementById("licenseSelect").value = state.license;
+    document.getElementById("vehicleSelect").value = state.vehicleKey;
+    document.getElementById("routeSelect").value = state.route;
+    document.getElementById("customCcInput").value = state.customCc;
+    document.getElementById("customKwInput").value = state.customKw;
+    document.getElementById("customPlateSelect").value = state.customPlate;
+    document.getElementById("customPriceInput").value = state.customPrice;
+    document.getElementById("schoolCostRange").value = state.schoolCost;
+    document.getElementById("schoolCostLabel").textContent = formatYen(state.schoolCost);
+    document.getElementById("memoInput").value = state.memo;
+
+    var cPanel = document.getElementById("customInputsPanel");
+    if (state.vehicleKey === "custom") {
+      cPanel.classList.add("is-open");
+    } else {
+      cPanel.classList.remove("is-open");
+    }
+
+    var chips = document.querySelectorAll("#presetChipsWrap .chip-btn");
+    for (var i = 0; i < chips.length; i++) {
+      var p = chips[i].getAttribute("data-preset");
+      if (p === state.vehicleKey) {
+        chips[i].classList.add("is-selected");
+      } else {
+        chips[i].classList.remove("is-selected");
+      }
+    }
+
+    switchTab(state.activeTab, true);
+    renderChecklist();
+    renderChartsAndVerdict();
+    var sBadge = document.getElementById("saveStatusBadge");
+    if (sBadge) sBadge.textContent = "端末保存済 (" + state.savedAt + ")";
+  }
+
+  function switchTab(panelId, skipSave) {
+    state.activeTab = panelId;
+    var panels = ["panelJudge", "panelChecklist", "panelCompare"];
+    for (var i = 0; i < panels.length; i++) {
+      var el = document.getElementById(panels[i]);
+      if (el) {
+        if (panels[i] === panelId) el.classList.add("is-active");
+        else el.classList.remove("is-active");
+      }
+    }
+    var btns = document.querySelectorAll(".tab-bar .tab-btn");
+    for (var j = 0; j < btns.length; j++) {
+      if (btns[j].getAttribute("data-target") === panelId) btns[j].classList.add("is-active");
+      else btns[j].classList.remove("is-active");
+    }
+    if (!skipSave) saveStateToDevice();
+  }
+
+  function copySummaryText() {
+    var ev = computeEvaluation();
+    var lines = [
+      "【新基準原付 4.0kW境界線 10秒判定控え】",
+      "・検討メモ：" + state.memo,
+      "・選択車両：" + ev.vehicle.name + "（" + ev.vehicle.cc + "cc / " + ev.vehicle.kw.toFixed(1) + "kW / " + formatYen(ev.vehicle.price) + "）",
+      "・判定：" + ev.kicker,
+      "・結論：" + ev.headline,
+      "・法定速度／税：" + ev.speedStr + " ／ 軽自動車税 年" + formatYen(ev.taxYear),
+      "・5年総額比較：白ナンバーLite " + formatYen(ev.lite5yr) + " vs ピンク原付二種 " + formatYen(ev.pink5yr)
+    ];
+    var text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast("判定結果テキストをクリップボードにコピーしました！");
+      }).catch(function() {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast("判定結果テキストをコピーしました！");
+    } catch (e) {
+      showToast("コピーに失敗しました。印刷またはJSON控えをご利用ください。");
+    }
+    document.body.removeChild(ta);
+  }
+
+  function downloadBlob(filename, mimeType, content) {
+    var blob = new Blob([content], { type: mimeType });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function exportCsv() {
+    var ev = computeEvaluation();
+    var rows = [
+      ["項目", "内容・判定結果"],
+      ["検討メモ", state.memo],
+      ["保有免許", state.license === "car_or_moped" ? "普通自動車免許または原付免許のみ" : "AT小型限定普通二輪免許以上"],
+      ["選択車種", ev.vehicle.name],
+      ["総排気量(cc)", String(ev.vehicle.cc)],
+      ["最高出力(kW)", ev.vehicle.kw.toFixed(1)],
+      ["法規判定", ev.kicker + " " + ev.headline],
+      ["法定最高速度", ev.speedStr],
+      ["軽自動車税(年額)", formatYen(ev.taxYear)],
+      ["白ナンバー新基準原付 5年総額", formatYen(ev.lite5yr)],
+      ["ピンク原付二種 5年総額(教習費込)", formatYen(ev.pink5yr)]
+    ];
+    for (var i = 0; i < CHECKLIST_ITEMS.length; i++) {
+      var ci = CHECKLIST_ITEMS[i];
+      rows.push([ci.title, state.checks[ci.id] ? "確認済(OK)" : "未確認"]);
+    }
+    var csvLines = [];
+    for (var r = 0; r < rows.length; r++) {
+      var esc = rows[r].map(function(cell) {
+        return '"' + String(cell).replace(/"/g, '""') + '"';
+      });
+      csvLines.push(esc.join(","));
+    }
+    var bom = "\uFEFF";
+    downloadBlob("moped_4kw_check_yamada.csv", "text/csv;charset=utf-8;", bom + csvLines.join("\r\n"));
+    showToast("UTF-8 BOM付きCSV（Excel文字化けゼロ）を出力しました！");
+  }
+
+  function exportJson() {
+    var payload = JSON.stringify(state, null, 2);
+    downloadBlob("moped_4kw_backup_yamada.json", "application/json;charset=utf-8;", payload);
+    showToast("判定・チェック控えJSONファイルを保存しました！");
+  }
+
+  function importJsonFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        var parsed = JSON.parse(String(ev.target.result || "{}"));
+        if (!parsed || typeof parsed !== "object") throw new Error("invalid");
+        var def = getDefaultState();
+        state.license = parsed.license || def.license;
+        state.vehicleKey = parsed.vehicleKey || def.vehicleKey;
+        state.route = parsed.route || def.route;
+        state.customCc = Number(parsed.customCc) || def.customCc;
+        state.customKw = Number(parsed.customKw) || def.customKw;
+        state.customPlate = parsed.customPlate || def.customPlate;
+        state.customPrice = Number(parsed.customPrice) || def.customPrice;
+        state.schoolCost = (parsed.schoolCost !== undefined) ? Number(parsed.schoolCost) : def.schoolCost;
+        state.memo = (typeof parsed.memo === "string") ? parsed.memo : def.memo;
+        if (parsed.checks && typeof parsed.checks === "object") {
+          for (var k in def.checks) {
+            state.checks[k] = Boolean(parsed.checks[k]);
+          }
+        }
+        saveStateToDevice();
+        syncFormFromState();
+        showToast("JSON控えデータを読み込み、画面に反映しました！");
+      } catch (err) {
+        showToast("JSONファイルの形式を確認してください。");
+      }
+    };
+    reader.readAsText(file, "UTF-8");
+  }
+
+  // Expose deterministic inspection hook for G26-105 DOM look QA
+  window.sanoAppSelfTest = function() {
+    var ev1 = computeEvaluation();
+    return {
+      ok: Boolean(ev1 && ev1.lite5yr > 0 && ev1.pink5yr > 0),
+      vehicleCount: Object.keys(VEHICLES).length,
+      checklistCount: CHECKLIST_ITEMS.length,
+      headline: ev1.headline
+    };
+  };
+
+  function bindEvents() {
+    var tabBtns = document.querySelectorAll(".tab-bar .tab-btn");
+    for (var i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].addEventListener("click", function(e) {
+        var target = e.currentTarget.getAttribute("data-target");
+        if (target) switchTab(target, false);
+      });
+    }
+
+    var chips = document.querySelectorAll("#presetChipsWrap .chip-btn");
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].addEventListener("click", function(e) {
+        var preset = e.currentTarget.getAttribute("data-preset");
+        if (!preset) return;
+        state.vehicleKey = preset;
+        syncFormFromState();
+        saveStateToDevice();
+      });
+    }
+
+    document.getElementById("licenseSelect").addEventListener("change", function(e) {
+      state.license = e.target.value;
+      renderChartsAndVerdict();
+      saveStateToDevice();
+    });
+
+    document.getElementById("vehicleSelect").addEventListener("change", function(e) {
+      state.vehicleKey = e.target.value;
+      syncFormFromState();
+      saveStateToDevice();
+    });
+
+    document.getElementById("routeSelect").addEventListener("change", function(e) {
+      state.route = e.target.value;
+      renderChartsAndVerdict();
+      saveStateToDevice();
+    });
+
+    var customIds = ["customCcInput", "customKwInput", "customPlateSelect", "customPriceInput"];
+    for (var k = 0; k < customIds.length; k++) {
+      document.getElementById(customIds[k]).addEventListener("input", function() {
+        state.customCc = Number(document.getElementById("customCcInput").value) || 109;
+        state.customKw = Number(document.getElementById("customKwInput").value) || 3.5;
+        state.customPlate = document.getElementById("customPlateSelect").value;
+        state.customPrice = Number(document.getElementById("customPriceInput").value) || 341000;
+        renderChartsAndVerdict();
+        saveStateToDevice();
+      });
+    }
+
+    document.getElementById("schoolCostRange").addEventListener("input", function(e) {
+      state.schoolCost = Number(e.target.value) || 0;
+      document.getElementById("schoolCostLabel").textContent = formatYen(state.schoolCost);
+      renderChartsAndVerdict();
+      saveStateToDevice();
+    });
+
+    document.getElementById("memoInput").addEventListener("input", function(e) {
+      state.memo = e.target.value;
+      saveStateToDevice();
+    });
+
+    document.getElementById("btnManualSave").addEventListener("click", function() {
+      saveStateToDevice();
+      showToast("端末に保存完了！ブラウザを閉じても判定条件と店頭チェック表が保持されます。");
+    });
+
+    document.getElementById("btnCopySummary").addEventListener("click", copySummaryText);
+    document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+    document.getElementById("btnExportJson").addEventListener("click", exportJson);
+    document.getElementById("jsonImportInput").addEventListener("change", function(e) {
+      if (e.target.files && e.target.files[0]) {
+        importJsonFile(e.target.files[0]);
+        e.target.value = "";
+      }
+    });
+    document.getElementById("btnPrintSheet").addEventListener("click", function() {
+      window.print();
+    });
+    document.getElementById("btnResetSample").addEventListener("click", function() {
+      state = getDefaultState();
+      try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      syncFormFromState();
+      showToast("見本データ（初期状態）にリセットしました。");
+    });
+
+    window.addEventListener("online", updateOnlineBadge);
+    window.addEventListener("offline", updateOnlineBadge);
+  }
+
+  updateOnlineBadge();
+  loadSavedState();
+  bindEvents();
+  syncFormFromState();
+})();
+</script>
+</body>
+</html>
